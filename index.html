@@ -1192,6 +1192,45 @@ html.has-gwave body{background:transparent}
 .hon.nov li{grid-template-columns:1fr;justify-items:center;text-align:center}
 .hon.nov li:nth-child(4){grid-column:1/-1;grid-template-columns:auto 1fr;justify-items:start;text-align:start;background:linear-gradient(135deg,color-mix(in srgb,#F7C948 30%,var(--surface)),var(--surface))}
 .pb .bbody p{display:none}
+
+/* ---------- phone: tighter margins, smaller type ---------- */
+@media (max-width:600px){
+  body{font-size:15px;line-height:1.7}
+  .wrap{padding:0 12px}
+  .bar{padding:8px 0;row-gap:6px}
+  .brand b{font-size:16px}.brand small{font-size:11px;line-height:1.5}
+  .nimbus-item{height:38px;padding:0 11px}
+  .block{padding:26px 0}
+  .head{margin-bottom:14px!important;gap:6px!important}
+  .head h2{font-size:22px}.head p{font-size:14px;line-height:1.7}
+  .head h2 .hi{width:34px;height:34px}
+  .pagehead{padding:14px 0 18px}.pagehead h1{font-size:30px;margin:2px 0 6px}
+  .lede{font-size:15px;line-height:1.75}
+  h3{font-size:17px}
+  .bento{grid-auto-rows:13.5rem;gap:10px}
+  .pbento{grid-auto-rows:11rem}
+  .ledge{inset-inline:-8px}
+  .bbody{padding:14px 16px 46px}.bbody p{font-size:13.5px;line-height:1.6}
+  .bcta{padding:10px 16px;font-size:14px}
+  .gates{margin-inline:-12px!important;padding-inline:12px!important}
+  .bcard{border-radius:18px}
+  .goals{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .goal{padding:14px;gap:8px;border-radius:16px}.goal p{font-size:13.5px;line-height:1.65}.goal .n{font-size:28px;top:10px;inset-inline-end:12px}
+  .vm{gap:12px}.vm article{padding:20px;border-radius:18px}
+  .facil{gap:10px}.fac{padding:14px;border-radius:16px}.fac h3{font-size:15px}.fac p{font-size:13px}
+  .cal{padding:12px;border-radius:18px}
+  .news{padding:14px;grid-template-columns:52px 1fr;gap:12px;border-radius:16px}.news h3{font-size:16px}.news p{font-size:14px}
+  .date b{font-size:22px}
+  .qcard{padding:18px;border-radius:20px;gap:12px}
+  .walk{padding:16px;border-radius:18px}
+  .hon{padding:14px}.spot{padding:14px 16px}
+  .kpi{padding:12px 14px;border-radius:16px}.kpi b{font-size:24px}
+  .st-hero{padding:14px 0 20px;gap:10px}
+  .mb-wrap{padding:16px 0 40px;gap:14px}.mb-card{padding:16px;border-radius:18px}
+  .race-note{font-size:13px}
+  .tgrid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
+  footer{font-size:13px}
+}
 </style>
 <script>try{var t=localStorage.getItem("yathrib-theme");if(!t)t="light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
