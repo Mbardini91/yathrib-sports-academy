@@ -841,7 +841,7 @@ p{line-height:1.8}
 .st-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:36px 0 30px}
 @media (max-width:860px){.st-hero{grid-template-columns:1fr;gap:18px}}
 .podium{width:100%;max-width:440px;justify-self:center;display:block}
-.st-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.st-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
 .kpi b{display:block;font-size:clamp(26px,4vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
 .kpi span{font-size:13px;color:var(--muted)}
@@ -1242,7 +1242,7 @@ html.has-gwave body{background:transparent}
     <nav class="nimbus-nav" data-tone="light" data-gl="on" data-refract="off" aria-label="أقسام المنصة">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nimbus-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="2" result="soft"/><feDisplacementMap in="SourceGraphic" in2="soft" scale="60" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
       <span class="nimbus-glass" aria-hidden="true"></span><canvas class="nimbus-water" aria-hidden="true"></canvas><span class="nimbus-drop" aria-hidden="true"></span>
-      <a class="nimbus-item" href="#home" data-v="home" data-fx="glow" aria-label="الرئيسية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h12V9.6"/><path class="nv-door" d="M10 20v-5h4v5Z"/></svg></span><span class="nimbus-label">الرئيسية</span></a><a class="nimbus-item" href="#about" data-v="about" data-fx="spin" aria-label="عن المركز"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg></span><span class="nimbus-label">عن المركز</span></a><a class="nimbus-item" href="#programs" data-v="programs" data-fx="pop" aria-label="برامج المركز"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span><span class="nimbus-label">برامج المركز</span></a><a class="nimbus-item" href="#play" data-v="play" data-fx="wave" aria-label="مسابقات وفعاليات"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v3.5M8.5 20h7M10 16.5h4V20h-4z"/></svg></span><span class="nimbus-label">مسابقات وفعاليات</span></a><a class="nimbus-item" href="#games" data-v="games" data-fx="spin" aria-label="الألعاب الإلكترونية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7h9a4.5 4.5 0 014.4 5.4l-1 5a2.6 2.6 0 01-4.4 1.3L13.6 16h-3.2l-1.9 2.7a2.6 2.6 0 01-4.4-1.3l-1-5A4.5 4.5 0 017.5 7Z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/></svg></span><span class="nimbus-label">الألعاب الإلكترونية</span></a><a class="nimbus-item" href="#stats" data-v="stats" data-fx="glow" aria-label="الإحصائيات"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg></span><span class="nimbus-label">الإحصائيات</span></a><a class="nimbus-item" href="#library" data-v="library" data-fx="drop" aria-label="المكتبة الصحية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg></span><span class="nimbus-label">المكتبة الصحية</span></a>
+      <a class="nimbus-item" href="#home" data-v="home" data-fx="glow" aria-label="الرئيسية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h12V9.6"/><path class="nv-door" d="M10 20v-5h4v5Z"/></svg></span><span class="nimbus-label">الرئيسية</span></a><a class="nimbus-item" href="#about" data-v="about" data-fx="spin" aria-label="عن المركز"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg></span><span class="nimbus-label">عن المركز</span></a><a class="nimbus-item" href="#programs" data-v="programs" data-fx="pop" aria-label="برامج المركز"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span><span class="nimbus-label">برامج المركز</span></a><a class="nimbus-item" href="#play" data-v="play" data-fx="wave" aria-label="مسابقات وفعاليات"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v3.5M8.5 20h7M10 16.5h4V20h-4z"/></svg></span><span class="nimbus-label">مسابقات وفعاليات</span></a><a class="nimbus-item" href="#games" data-v="games" data-fx="spin" aria-label="الألعاب الإلكترونية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7h9a4.5 4.5 0 014.4 5.4l-1 5a2.6 2.6 0 01-4.4 1.3L13.6 16h-3.2l-1.9 2.7a2.6 2.6 0 01-4.4-1.3l-1-5A4.5 4.5 0 017.5 7Z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/></svg></span><span class="nimbus-label">الألعاب الإلكترونية</span></a><a class="nimbus-item" href="#library" data-v="library" data-fx="drop" aria-label="المكتبة الصحية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg></span><span class="nimbus-label">المكتبة الصحية</span></a><a class="nimbus-item" href="#stats" data-v="stats" data-fx="glow" aria-label="الإحصائيات"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg></span><span class="nimbus-label">الإحصائيات</span></a>
     </nav>
     <button type="button" class="themebtn" id="themebtn" aria-label="تبديل الوضع الداكن والفاتح"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
   </header>
@@ -1494,7 +1494,6 @@ html.has-gwave body{background:transparent}
           <span class="gbody"><span class="gtags"><i>ثلاثية الأبعاد</i><i>٤ ألعاب في لعبة</i></span><b>سجّلي هدف</b><span class="gdesc">كرة القدم، كرة السلة، كرة اليد والبولينج… اسحبي والخط المنقّط يوريك مسار الكرة، وتحدّي الحارسة.</span><span class="gstat" id="goalBest"></span></span>
         </button>
       </div>
-      <form class="nickbar" id="nickForm" autocomplete="off"><label for="nickIn">🏅 لقبك في لوحة المراكز</label><input id="nickIn" maxlength="16" placeholder="مثلاً: نجمة السهم"><button class="btn" type="submit">حفظ</button><a href="#stats" style="font-weight:600">شوفي المراكز ←</a><small id="nickMsg">اختاري لقباً مو اسمك الحقيقي. بدون لقب تنحسب لعبتك في الإحصائيات، لكن ما يطلع اسمك في المراكز.</small></form>
       <div class="race-stage" id="gameStage">
         <iframe id="raceFrame" data-src="game/stars-run.html" title="لعبة سباق النجمات" allow="fullscreen; autoplay" hidden></iframe>
         <iframe id="chessFrame" data-src="game/chess.html" title="لعبة شطرنج يثرب" allow="fullscreen; autoplay" hidden></iframe>
@@ -1541,7 +1540,7 @@ html.has-gwave body{background:transparent}
       </div>
 
 
-      <p class="race-note">عند انتهاء كل لعبة تُرسل النتيجة واللقب فقط (بدون اسم أو بريد) لحساب الإحصائيات ولوحة المراكز.</p>
+      <p class="race-note">عند انتهاء كل لعبة تُرسل النتيجة فقط (بدون اسم أو بريد) لحساب الإحصائيات العامة.</p>
     </div>
   </section>
 </main>
@@ -1549,8 +1548,9 @@ html.has-gwave body{background:transparent}
 <!-- ================= STATS ================= -->
 <main id="v-stats" class="view">
   <div class="wrap">
-    <div class="st-hero"><div><h1>الإحصائيات ولوحة المراكز</h1><p class="lede">كم مرة لُعبت كل لعبة، ومين متصدّرة كل وحدة. المراكز تظهر باللقب اللي تختاره اللاعبة.</p>
-      <div class="st-kpis"><div class="kpi"><b id="kPlays">—</b><span>مرة لُعبت الألعاب</span></div><div class="kpi"><b id="kPlayers">—</b><span>لاعبة (جهاز)</span></div><div class="kpi"><b id="kTop">—</b><span>اللعبة الأكثر لعباً</span></div></div></div>
+    <div class="st-hero"><div><h1>الإحصائيات</h1><p class="lede">نظرة عامة على استخدام المنصة: كم مرة انلعبت الألعاب، وكم شخص زار الموقع.</p>
+      <div class="st-kpis"><div class="kpi"><b id="kPlays">—</b><span>مرة انلعبت الألعاب</span></div><div class="kpi"><b id="kPlayers">—</b><span>لاعبة (جهاز)</span></div><div class="kpi"><b id="kVisitors">—</b><span>زائر للموقع</span></div><div class="kpi"><b id="kToday">—</b><span>زائر اليوم</span></div></div>
+      <p class="race-note" id="stNote">الأرقام مجمّعة فقط، ونحسب الزوار بمعرّف عشوائي في المتصفح بدون أسماء أو بريد.</p></div>
       <svg class="podium" viewBox="0 0 440 300" role="img" aria-label="منصة التتويج">
         <defs><linearGradient id="pdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#C98A12"/></linearGradient><linearGradient id="pdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F5F8"/><stop offset="1" stop-color="#9AA3B2"/></linearGradient><linearGradient id="pdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B48A"/><stop offset="1" stop-color="#A2582A"/></linearGradient></defs>
         <ellipse cx="220" cy="284" rx="200" ry="12" fill="currentColor" opacity=".08"/>
@@ -1561,18 +1561,6 @@ html.has-gwave body{background:transparent}
         <g transform="translate(348 162)"><circle r="22" fill="url(#pdB)"/><circle r="15" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>
       </svg></div>
   </div>
-  <section class="block"><div class="wrap">
-    <div class="head"><h2><span class="hi g"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></span>لوحة المراكز</h2><p>أفضل ١٠ في كل لعبة. الشطرنج بعدد الانتصارات، والباقي بأعلى نتيجة.</p></div>
-    <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="اختاري اللعبة"></div>
-    <ol class="lb" id="lbList"><li class="lb-empty" style="display:block">جارٍ التحميل…</li></ol>
-  </div></section>
-  <section class="block"><div class="wrap st-cols">
-    <div><div class="head"><h2><span class="hi t"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>كم مرة لُعبت كل لعبة</h2></div><div class="st-games" id="stGames"></div></div>
-    <div><div class="head"><h2><span class="hi v"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>زيارات الموقع</h2><p>كم شخص دخل المنصة واستخدمها، وأكثر الأقسام زيارة.</p></div>
-      <div class="adm" id="adm"><div id="admOut"><p class="st-off">جارٍ التحميل…</p></div>
-        <details style="margin-top:18px"><summary style="cursor:pointer;color:var(--muted);font-size:14px">إدارة الألقاب (للإدارة)</summary><form id="admForm" style="margin-top:12px"><input id="admPass" type="password" placeholder="رمز الإدارة" autocomplete="current-password" aria-label="رمز الإدارة"><input id="admNick" placeholder="اللقب المراد إخفاؤه" aria-label="اللقب المراد إخفاؤه"><button class="btn ghost" type="submit">إخفاء</button><span class="err" id="admErr" role="alert"></span></form></details></div></div>
-  </div></section>
-  <section class="block"><div class="wrap"><p class="race-note">الأرقام مجمّعة فقط. نحسب الزيارات بمعرّف عشوائي محفوظ في المتصفح، بدون أسماء أو بريد أو موقع. الألقاب تُراجع، ونقدر نخفي أي لقب غير مناسب.</p></div></section>
 </main>
 
 <!-- ================= LIBRARY ================= -->
@@ -1647,7 +1635,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 /* ---------- motion helpers ---------- */
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
-const ORDER={home:0,about:1,programs:2,walk:3,students:4,staff:4,parents:4,play:5,games:5.5,stats:5.7,library:6,quiz:7};
+const ORDER={home:0,about:1,programs:2,walk:3,students:4,staff:4,parents:4,play:5,games:5.5,library:6,stats:6.5,quiz:7};
 function enter(el,dir){ // dir: +1 = arriving from the inline-end side (RTL: from the left)
   if(!el.animate)return;
   const x=RM.matches?0:dir*24;
@@ -2449,48 +2437,14 @@ let vid=ls.get("yathrib-vid");if(!vid||!/^[0-9a-f-]{36}$/.test(vid)){vid=(crypto
 const mobile=matchMedia("(max-width: 760px),(pointer: coarse)").matches;
 function api(path,body){return fetch(SB+path,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body),keepalive:true}).then(r=>{if(!r.ok)return r.text().then(t=>{throw new Error(t)});return r.status===204?null:r.json()})}
 const seen=new Set();
-const BAD=/(ز[ب]|كس|شرم|قحب|حمار|كلب|غبي|fuck|shit|sex)/i;
-function nick(){const n=(ls.get("yathrib-nick")||"").trim();return n.length>=2?n:null}
-const NAMES={race:"سباق النجمات",chess:"شطرنج يثرب",darts:"لعبة السهم",gold:"مَن تحصد الذهب؟","goal-football":"سجّلي هدف · القدم","goal-basketball":"سجّلي هدف · السلة","goal-handball":"سجّلي هدف · اليد","goal-bowling":"سجّلي هدف · البولينج"};
-const COLS={race:"var(--track)",chess:"var(--lane)",darts:"var(--gold)",gold:"var(--violet)","goal-football":"var(--walk)","goal-basketball":"var(--track)","goal-handball":"var(--lane)","goal-bowling":"var(--violet)"};
-const UNIT={chess:"انتصار",gold:"نقطة","goal-football":"هدف","goal-basketball":"سلة","goal-handball":"هدف","goal-bowling":"نقطة",race:"نقطة",darts:"نقطة"};
+function nick(){return null}
 window.YS={
   view(v){if(v==="stats")loadPublic();if(seen.has(v))return;seen.add(v);api("visits",{visitor:vid,view:v,mobile}).catch(()=>{})},
   play(game,score){score=Math.max(0,Math.floor(+score||0));api("plays",{visitor:vid,game,score,nickname:nick()}).catch(()=>{})}
 };
-// nickname form
-const nf=document.getElementById("nickForm"),ni=document.getElementById("nickIn"),nm=document.getElementById("nickMsg");
-if(nf){ni.value=ls.get("yathrib-nick")||"";nf.addEventListener("submit",e=>{e.preventDefault();const v=ni.value.replace(/[<>"'`\\]/g,"").trim();
-  if(v&&(v.length<2||BAD.test(v))){nm.textContent=v.length<2?"اللقب لازم يكون حرفين أو أكثر.":"اختاري لقباً مناسباً لو سمحتي.";return}
-  ls.set("yathrib-nick",v);nm.textContent=v?"تم حفظ لقبك: «"+v+"». نتايجك الجاية تدخل المراكز 🏅":"تم مسح اللقب. نتايجك تنحسب بدون ما يطلع اسمك."})}
-// public stats
-let data=null,cur="race";const tabs=document.getElementById("lbTabs"),list=document.getElementById("lbList");
-function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-function off(msg){list.innerHTML="";const li=el("li","lb-empty",msg);li.style.display="block";list.append(li);document.getElementById("stGames").innerHTML="";document.getElementById("stGames").append(el("p","st-off",msg))}
-function loadPublic(){loadVisits();api("rpc/get_public_stats",{}).then(d=>{data=d;render()}).catch(()=>off("الإحصائيات تظهر على الموقع المنشور فقط. افتحيه من الرابط الرسمي للمنصة."))}
-function render(){if(!data)return;
-  document.getElementById("kPlays").textContent=ar(data.total_plays||0);document.getElementById("kPlayers").textContent=ar(data.players||0);
-  const g=data.games||{},keys=Object.keys(NAMES),max=Math.max(1,...keys.map(k=>(g[k]||{}).plays||0)),top=keys.slice().sort((a,b)=>((g[b]||{}).plays||0)-((g[a]||{}).plays||0))[0];
-  document.getElementById("kTop").textContent=(g[top]||{}).plays?NAMES[top].replace("سجّلي هدف · ","هدف · "):"—";
-  const box=document.getElementById("stGames");box.innerHTML="";keys.forEach(k=>{const r=el("div","sg");r.style.setProperty("--c",COLS[k]);r.append(el("span","",NAMES[k]));const bar=el("span","sbar"),i=el("i");bar.append(i);r.append(bar);r.append(el("em","",ar((g[k]||{}).plays||0)));box.append(r);requestAnimationFrame(()=>i.style.width=(((g[k]||{}).plays||0)/max*100)+"%")});
-  tabs.innerHTML="";keys.forEach(k=>{const b=el("button","",NAMES[k]);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cur);b.onclick=()=>{cur=k;render()};tabs.append(b)});
-  const rows=(data.boards||{})[cur]||[],me=(nick()||"").toLowerCase();list.innerHTML="";
-  if(!rows.length){const li=el("li","lb-empty","ما في مراكز بعد في هذي اللعبة. احفظي لقبك والعبي، وكوني أول وحدة هنا!");li.style.display="block";list.append(li);return}
-  rows.forEach((r,i)=>{const li=el("li",(i<3?"r"+(i+1):"")+(r.nick.toLowerCase()===me?" me":""));li.append(el("span","rk",ar(i+1)));li.append(el("b","",r.nick));li.append(el("span","sc",ar(r.score)+" "+UNIT[cur]));list.append(li)})}
-// visits (public)
-function loadVisits(){const out=document.getElementById("admOut");if(!out)return;
-  api("rpc/get_visit_stats",{}).then(d=>{out.innerHTML="";
-    const k=el("div","st-kpis");k.style.marginTop="0";[[d.visitors,"زائر (جهاز)"],[d.visits,"زيارة للأقسام"],[d.today,"زائر اليوم"],[d.week,"زائر آخر ٧ أيام"],[d.month,"زائر آخر ٣٠ يوم"],[d.visitors?ar(Math.round(d.mobile/d.visitors*100))+"٪":"—","من الجوال"]].forEach(([v,l])=>{const c=el("div","kpi");c.append(el("b","",typeof v==="number"?ar(v):v));c.append(el("span","",l));k.append(c)});out.append(k);
-    const mx=Math.max(1,...d.daily.map(x=>x.v)),days=el("div","days");d.daily.forEach(x=>{const c=el("div");c.append(el("b","",x.v?ar(x.v):""));const i=el("i");i.style.height=(x.v/mx*100)+"%";c.append(i);c.append(el("span","",ar(+x.d.slice(8))));days.append(c)});
-    out.append(el("p","race-note","الزوار في آخر ١٤ يوم")),out.append(days);
-    const VN={home:"الرئيسية",about:"عن المركز",programs:"البرامج",walk:"برنامج المشي",students:"الطالبات",staff:"الهيئة",parents:"أولياء الأمور",play:"المسابقات",games:"الألعاب",stats:"الإحصائيات",library:"المكتبة"};
-    const vs=Object.entries(d.views||{}).sort((a,b)=>b[1]-a[1]),vm=Math.max(1,...vs.map(x=>x[1])),g=el("div","st-games");g.style.marginTop="14px";vs.forEach(([v,n])=>{const r=el("div","sg");r.append(el("span","",VN[v]||v));const bar=el("span","sbar"),i=el("i");i.style.width=(n/vm*100)+"%";bar.append(i);r.append(bar);r.append(el("em","",ar(n)));g.append(r)});
-    out.append(el("p","race-note","أكثر الأقسام زيارة")),out.append(g)})
-  .catch(()=>{out.innerHTML="";out.append(el("p","st-off","الإحصائيات تظهر على الموقع المنشور فقط."))})}
-// nickname moderation (admin code)
-const af=document.getElementById("admForm");
-if(af)af.addEventListener("submit",e=>{e.preventDefault();const pass=document.getElementById("admPass").value,nick=document.getElementById("admNick").value.trim(),err=document.getElementById("admErr");if(!nick){err.textContent="اكتبي اللقب";return}err.textContent="جارٍ…";
-  api("rpc/admin_hide_name",{pass,nick}).then(()=>{err.textContent="تم إخفاء «"+nick+"»";document.getElementById("admNick").value="";loadPublic()}).catch(x=>err.textContent=/password/.test(x.message)?"الرمز غير صحيح.":"ما قدرنا نخفيه.")});
+function loadPublic(){const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v==null?"—":ar(v)};
+  Promise.all([api("rpc/get_public_stats",{}),api("rpc/get_visit_stats",{})]).then(([p,v])=>{set("kPlays",p.total_plays||0);set("kPlayers",p.players||0);set("kVisitors",v.visitors||0);set("kToday",v.today||0)})
+  .catch(()=>{const n=document.getElementById("stNote");if(n)n.textContent="الإحصائيات تظهر على الموقع المنشور فقط."})}
 const cv0=document.querySelector("main.view.on");if(cv0)YS.view(cv0.id.slice(2));
 })();
 </script>
