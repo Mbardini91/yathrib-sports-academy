@@ -1231,6 +1231,20 @@ html.has-gwave body{background:transparent}
   .tgrid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
   footer{font-size:13px}
 }
+
+/* ---------- phone: bottom tab bar, hide-on-scroll header, folds ---------- */
+@media (max-width:600px){
+  .brand small .yr{display:none}
+  .chrome{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--bg) 94%,transparent);transition:top .3s cubic-bezier(.22,1,.36,1)}
+  .chrome.hide{top:calc(-1 * var(--chH,64px) - 20px)}
+  .bar .nimbus-nav{position:fixed!important;z-index:40;inset-inline:auto;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));margin:0!important;order:0!important;max-width:calc(100vw - 20px);box-shadow:0 12px 30px -10px rgba(13,19,36,.35)}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mfold{position:relative;max-height:420px;overflow:hidden;transition:max-height .4s ease}
+  .mfold::after{content:"";position:absolute;inset-inline:0;bottom:0;height:110px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+  .mfold.open{max-height:none}.mfold.open::after{display:none}
+  .mfold-btn{display:flex;margin:10px auto 0;font:600 14px var(--body);padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:44px;align-items:center;gap:6px}
+}
+@media (min-width:601px){.mfold-btn{display:none}}
 </style>
 <script>try{var t=localStorage.getItem("yathrib-theme");if(!t)t="light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
@@ -1302,7 +1316,7 @@ html.has-gwave body{background:transparent}
 </defs></svg>
 <div class="chrome" id="chrome"><div class="wrap">
   <header class="bar">
-    <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span><span><b>أكاديمية يثرب الرياضية</b><small>مدرسة يثرب الإعدادية للبنات · العام الدراسي ٢٠٢٦–٢٠٢٧</small></span></a>
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span><span><b>أكاديمية يثرب الرياضية</b><small>مدرسة يثرب الإعدادية للبنات<span class="yr"> · العام الدراسي ٢٠٢٦–٢٠٢٧</span></small></span></a>
     
     <nav class="nimbus-nav" data-tone="light" data-gl="on" data-refract="off" aria-label="أقسام المنصة">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nimbus-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="2" result="soft"/><feDisplacementMap in="SourceGraphic" in2="soft" scale="60" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -2616,6 +2630,24 @@ async function drawMembers(body){body.replaceChildren();const f=el("form","mb-fo
   list()}
 window.YM={open(){sess?panel():loginView()}};
 if(location.hash==="#members")YM.open();
+})();
+</script>
+<script>
+/* ---------- phone behaviours ---------- */
+(function(){
+const mq=matchMedia("(max-width:600px)"),ch=document.getElementById("chrome");
+function setH(){ch.style.setProperty("--chH",ch.offsetHeight+"px")}setH();addEventListener("resize",setH);
+let lastY=scrollY;
+addEventListener("scroll",()=>{const y=scrollY;if(!mq.matches){ch.classList.remove("hide");lastY=y;return}
+  if(y>lastY+6&&y>90)ch.classList.add("hide");else if(y<lastY-6||y<40)ch.classList.remove("hide");lastY=y},{passive:true});
+addEventListener("hashchange",()=>ch.classList.remove("hide"));
+// fold long sections on phones
+const targets=[[".orgtree","الهيكل كامل"],["#tgrid","كل الطالبات"]];
+targets.forEach(([sel,label])=>{const el=document.querySelector(sel);if(!el)return;const btn=document.createElement("button");btn.type="button";btn.className="mfold-btn";
+  const set=()=>{const open=el.classList.contains("open");btn.textContent=open?"إخفاء ▴":"عرض "+label+" ▾";btn.setAttribute("aria-expanded",open)};
+  btn.onclick=()=>{el.classList.toggle("open");set();if(!el.classList.contains("open"))el.scrollIntoView({block:"start",behavior:"smooth"})};
+  el.after(btn);const apply=()=>{el.classList.toggle("mfold",mq.matches);btn.hidden=!mq.matches;set()};apply();mq.addEventListener("change",apply);
+  const q=document.getElementById("tq");if(sel==="#tgrid"&&q)q.addEventListener("input",()=>{if(q.value.trim()){el.classList.add("open");set()}})});
 })();
 </script>
 </body>
