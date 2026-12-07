@@ -2480,7 +2480,7 @@ function render(){if(!data)return;
 const af=document.getElementById("admForm");
 if(af)af.addEventListener("submit",e=>{e.preventDefault();const pass=document.getElementById("admPass").value,err=document.getElementById("admErr"),out=document.getElementById("admOut");err.textContent="جارٍ التحقق…";
   api("rpc/get_admin_stats",{pass}).then(d=>{err.textContent="";out.hidden=false;out.innerHTML="";
-    const k=el("div","st-kpis");[[d.visitors,"زائر (جهاز)"],[d.visits,"زيارة للأقسام"],[d.today,"زائر اليوم"],[d.week,"زائر آخر ٧ أيام"],[d.month,"زائر آخر ٣٠ يوم"],[d.visitors?Math.round(d.mobile/d.visitors*100)+"٪":"—","من الجوال"]].forEach(([v,l])=>{const c=el("div","kpi");c.append(el("b","",typeof v==="number"?ar(v):v));c.append(el("span","",l));k.append(c)});out.append(k);
+    const k=el("div","st-kpis");[[d.visitors,"زائر (جهاز)"],[d.visits,"زيارة للأقسام"],[d.today,"زائر اليوم"],[d.week,"زائر آخر ٧ أيام"],[d.month,"زائر آخر ٣٠ يوم"],[d.visitors?ar(Math.round(d.mobile/d.visitors*100))+"٪":"—","من الجوال"]].forEach(([v,l])=>{const c=el("div","kpi");c.append(el("b","",typeof v==="number"?ar(v):v));c.append(el("span","",l));k.append(c)});out.append(k);
     const mx=Math.max(1,...d.daily.map(x=>x.v)),days=el("div","days");d.daily.forEach(x=>{const c=el("div");c.append(el("b","",x.v?ar(x.v):""));const i=el("i");i.style.height=(x.v/mx*100)+"%";c.append(i);c.append(el("span","",ar(+x.d.slice(8))));days.append(c)});
     out.append(el("p","race-note","الزوار في آخر ١٤ يوم")),out.append(days);
     const VN={home:"الرئيسية",about:"عن المركز",programs:"البرامج",walk:"برنامج المشي",students:"الطالبات",staff:"الهيئة",parents:"أولياء الأمور",play:"المسابقات",games:"الألعاب",stats:"الإحصائيات",library:"المكتبة"};
