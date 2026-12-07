@@ -848,8 +848,8 @@ p{line-height:1.8}
 #kTop{font-size:clamp(18px,2.4vw,24px);line-height:1.3}
 .st-games{display:grid;gap:10px}
 .sg{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:15px}
-.sg .bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
-.sg .bar i{display:block;height:100%;border-radius:999px;background:var(--c,var(--lane));width:0;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.sg .sbar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
+.sg .sbar i{display:block;height:100%;border-radius:999px;background:var(--c,var(--lane));width:0;transition:width .8s cubic-bezier(.22,1,.36,1)}
 .sg em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;color:var(--muted)}
 @media (max-width:560px){.sg{grid-template-columns:100px minmax(0,1fr) 52px;font-size:13px}}
 .lb-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scroll-snap-type:x mandatory}
@@ -1568,10 +1568,11 @@ html.has-gwave body{background:transparent}
   </div></section>
   <section class="block"><div class="wrap st-cols">
     <div><div class="head"><h2><span class="hi t"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>كم مرة لُعبت كل لعبة</h2></div><div class="st-games" id="stGames"></div></div>
-    <div><div class="head"><h2><span class="hi v"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span>زيارات الموقع (للإدارة)</h2><p>عدد الزوار واستخدام المنصة، برمز الدخول.</p></div>
-      <div class="adm" id="adm"><form id="admForm"><input id="admPass" type="password" placeholder="رمز الإدارة" autocomplete="current-password" aria-label="رمز الإدارة"><button class="btn" type="submit">عرض</button><span class="err" id="admErr" role="alert"></span></form><div id="admOut" hidden></div></div></div>
+    <div><div class="head"><h2><span class="hi v"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>زيارات الموقع</h2><p>كم شخص دخل المنصة واستخدمها، وأكثر الأقسام زيارة.</p></div>
+      <div class="adm" id="adm"><div id="admOut"><p class="st-off">جارٍ التحميل…</p></div>
+        <details style="margin-top:18px"><summary style="cursor:pointer;color:var(--muted);font-size:14px">إدارة الألقاب (للإدارة)</summary><form id="admForm" style="margin-top:12px"><input id="admPass" type="password" placeholder="رمز الإدارة" autocomplete="current-password" aria-label="رمز الإدارة"><input id="admNick" placeholder="اللقب المراد إخفاؤه" aria-label="اللقب المراد إخفاؤه"><button class="btn ghost" type="submit">إخفاء</button><span class="err" id="admErr" role="alert"></span></form></details></div></div>
   </div></section>
-  <section class="block"><div class="wrap"><p class="race-note">نحسب الزيارات بمعرّف عشوائي محفوظ في المتصفح، بدون أسماء أو بريد أو موقع. الألقاب تُراجع، ونقدر نخفي أي لقب غير مناسب.</p></div></section>
+  <section class="block"><div class="wrap"><p class="race-note">الأرقام مجمّعة فقط. نحسب الزيارات بمعرّف عشوائي محفوظ في المتصفح، بدون أسماء أو بريد أو موقع. الألقاب تُراجع، ونقدر نخفي أي لقب غير مناسب.</p></div></section>
 </main>
 
 <!-- ================= LIBRARY ================= -->
@@ -2466,29 +2467,30 @@ if(nf){ni.value=ls.get("yathrib-nick")||"";nf.addEventListener("submit",e=>{e.pr
 let data=null,cur="race";const tabs=document.getElementById("lbTabs"),list=document.getElementById("lbList");
 function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 function off(msg){list.innerHTML="";const li=el("li","lb-empty",msg);li.style.display="block";list.append(li);document.getElementById("stGames").innerHTML="";document.getElementById("stGames").append(el("p","st-off",msg))}
-function loadPublic(){api("rpc/get_public_stats",{}).then(d=>{data=d;render()}).catch(()=>off("الإحصائيات تظهر على الموقع المنشور فقط. افتحيه من الرابط الرسمي للمنصة."))}
+function loadPublic(){loadVisits();api("rpc/get_public_stats",{}).then(d=>{data=d;render()}).catch(()=>off("الإحصائيات تظهر على الموقع المنشور فقط. افتحيه من الرابط الرسمي للمنصة."))}
 function render(){if(!data)return;
   document.getElementById("kPlays").textContent=ar(data.total_plays||0);document.getElementById("kPlayers").textContent=ar(data.players||0);
   const g=data.games||{},keys=Object.keys(NAMES),max=Math.max(1,...keys.map(k=>(g[k]||{}).plays||0)),top=keys.slice().sort((a,b)=>((g[b]||{}).plays||0)-((g[a]||{}).plays||0))[0];
   document.getElementById("kTop").textContent=(g[top]||{}).plays?NAMES[top].replace("سجّلي هدف · ","هدف · "):"—";
-  const box=document.getElementById("stGames");box.innerHTML="";keys.forEach(k=>{const r=el("div","sg");r.style.setProperty("--c",COLS[k]);r.append(el("span","",NAMES[k]));const bar=el("span","bar"),i=el("i");bar.append(i);r.append(bar);r.append(el("em","",ar((g[k]||{}).plays||0)));box.append(r);requestAnimationFrame(()=>i.style.width=(((g[k]||{}).plays||0)/max*100)+"%")});
+  const box=document.getElementById("stGames");box.innerHTML="";keys.forEach(k=>{const r=el("div","sg");r.style.setProperty("--c",COLS[k]);r.append(el("span","",NAMES[k]));const bar=el("span","sbar"),i=el("i");bar.append(i);r.append(bar);r.append(el("em","",ar((g[k]||{}).plays||0)));box.append(r);requestAnimationFrame(()=>i.style.width=(((g[k]||{}).plays||0)/max*100)+"%")});
   tabs.innerHTML="";keys.forEach(k=>{const b=el("button","",NAMES[k]);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cur);b.onclick=()=>{cur=k;render()};tabs.append(b)});
   const rows=(data.boards||{})[cur]||[],me=(nick()||"").toLowerCase();list.innerHTML="";
   if(!rows.length){const li=el("li","lb-empty","ما في مراكز بعد في هذي اللعبة. احفظي لقبك والعبي، وكوني أول وحدة هنا!");li.style.display="block";list.append(li);return}
   rows.forEach((r,i)=>{const li=el("li",(i<3?"r"+(i+1):"")+(r.nick.toLowerCase()===me?" me":""));li.append(el("span","rk",ar(i+1)));li.append(el("b","",r.nick));li.append(el("span","sc",ar(r.score)+" "+UNIT[cur]));list.append(li)})}
-// admin
-const af=document.getElementById("admForm");
-if(af)af.addEventListener("submit",e=>{e.preventDefault();const pass=document.getElementById("admPass").value,err=document.getElementById("admErr"),out=document.getElementById("admOut");err.textContent="جارٍ التحقق…";
-  api("rpc/get_admin_stats",{pass}).then(d=>{err.textContent="";out.hidden=false;out.innerHTML="";
-    const k=el("div","st-kpis");[[d.visitors,"زائر (جهاز)"],[d.visits,"زيارة للأقسام"],[d.today,"زائر اليوم"],[d.week,"زائر آخر ٧ أيام"],[d.month,"زائر آخر ٣٠ يوم"],[d.visitors?ar(Math.round(d.mobile/d.visitors*100))+"٪":"—","من الجوال"]].forEach(([v,l])=>{const c=el("div","kpi");c.append(el("b","",typeof v==="number"?ar(v):v));c.append(el("span","",l));k.append(c)});out.append(k);
+// visits (public)
+function loadVisits(){const out=document.getElementById("admOut");if(!out)return;
+  api("rpc/get_visit_stats",{}).then(d=>{out.innerHTML="";
+    const k=el("div","st-kpis");k.style.marginTop="0";[[d.visitors,"زائر (جهاز)"],[d.visits,"زيارة للأقسام"],[d.today,"زائر اليوم"],[d.week,"زائر آخر ٧ أيام"],[d.month,"زائر آخر ٣٠ يوم"],[d.visitors?ar(Math.round(d.mobile/d.visitors*100))+"٪":"—","من الجوال"]].forEach(([v,l])=>{const c=el("div","kpi");c.append(el("b","",typeof v==="number"?ar(v):v));c.append(el("span","",l));k.append(c)});out.append(k);
     const mx=Math.max(1,...d.daily.map(x=>x.v)),days=el("div","days");d.daily.forEach(x=>{const c=el("div");c.append(el("b","",x.v?ar(x.v):""));const i=el("i");i.style.height=(x.v/mx*100)+"%";c.append(i);c.append(el("span","",ar(+x.d.slice(8))));days.append(c)});
     out.append(el("p","race-note","الزوار في آخر ١٤ يوم")),out.append(days);
     const VN={home:"الرئيسية",about:"عن المركز",programs:"البرامج",walk:"برنامج المشي",students:"الطالبات",staff:"الهيئة",parents:"أولياء الأمور",play:"المسابقات",games:"الألعاب",stats:"الإحصائيات",library:"المكتبة"};
-    const vs=Object.entries(d.views||{}).sort((a,b)=>b[1]-a[1]),vm=Math.max(1,...vs.map(x=>x[1])),g=el("div","st-games");g.style.marginTop="14px";vs.forEach(([v,n])=>{const r=el("div","sg");r.append(el("span","",VN[v]||v));const bar=el("span","bar"),i=el("i");i.style.width=(n/vm*100)+"%";bar.append(i);r.append(bar);r.append(el("em","",ar(n)));g.append(r)});
-    out.append(el("p","race-note","أكثر الأقسام زيارة")),out.append(g);
-    const h=el("form");h.style.marginTop="18px";const hi=el("input");hi.placeholder="إخفاء لقب غير مناسب";hi.setAttribute("aria-label","إخفاء لقب");const hb=el("button","btn ghost","إخفاء");hb.type="submit";const hm=el("span","err");h.append(hi,hb,hm);
-    h.addEventListener("submit",ev=>{ev.preventDefault();if(!hi.value.trim())return;api("rpc/admin_hide_name",{pass,nick:hi.value}).then(()=>{hm.textContent="تم إخفاء «"+hi.value.trim()+"»";hi.value="";loadPublic()}).catch(()=>hm.textContent="ما قدرنا نخفيه")});out.append(h)})
-  .catch(x=>{out.hidden=true;err.textContent=/password/.test(x.message)?"الرمز غير صحيح.":"ما قدرنا نوصل للإحصائيات. جرّبي من الموقع المنشور."})});
+    const vs=Object.entries(d.views||{}).sort((a,b)=>b[1]-a[1]),vm=Math.max(1,...vs.map(x=>x[1])),g=el("div","st-games");g.style.marginTop="14px";vs.forEach(([v,n])=>{const r=el("div","sg");r.append(el("span","",VN[v]||v));const bar=el("span","sbar"),i=el("i");i.style.width=(n/vm*100)+"%";bar.append(i);r.append(bar);r.append(el("em","",ar(n)));g.append(r)});
+    out.append(el("p","race-note","أكثر الأقسام زيارة")),out.append(g)})
+  .catch(()=>{out.innerHTML="";out.append(el("p","st-off","الإحصائيات تظهر على الموقع المنشور فقط."))})}
+// nickname moderation (admin code)
+const af=document.getElementById("admForm");
+if(af)af.addEventListener("submit",e=>{e.preventDefault();const pass=document.getElementById("admPass").value,nick=document.getElementById("admNick").value.trim(),err=document.getElementById("admErr");if(!nick){err.textContent="اكتبي اللقب";return}err.textContent="جارٍ…";
+  api("rpc/admin_hide_name",{pass,nick}).then(()=>{err.textContent="تم إخفاء «"+nick+"»";document.getElementById("admNick").value="";loadPublic()}).catch(x=>err.textContent=/password/.test(x.message)?"الرمز غير صحيح.":"ما قدرنا نخفيه.")});
 const cv0=document.querySelector("main.view.on");if(cv0)YS.view(cv0.id.slice(2));
 })();
 </script>
