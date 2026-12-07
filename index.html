@@ -1450,7 +1450,7 @@ html.has-gwave body{background:transparent}
         </button>
         <button class="gcard gwide" type="button" role="tab" data-game="goal" style="--c:var(--walk)">
           <span class="gthumb"><img src="img/game-goal.webp" alt="" width="880" height="660" loading="lazy"></span>
-          <span class="gbody"><span class="gtags"><i>٤ ألعاب في لعبة</i><i>تسديد ودقة</i></span><b>سجّلي هدف</b><span class="gdesc">كرة القدم، كرة السلة، كرة اليد والبولينج… اسحبي وسدّدي، وتحدّي الحارسة بثلاث مستويات.</span><span class="gstat" id="goalBest"></span></span>
+          <span class="gbody"><span class="gtags"><i>ثلاثية الأبعاد</i><i>٤ ألعاب في لعبة</i></span><b>سجّلي هدف</b><span class="gdesc">كرة القدم، كرة السلة، كرة اليد والبولينج… اسحبي والخط المنقّط يوريك مسار الكرة، وتحدّي الحارسة.</span><span class="gstat" id="goalBest"></span></span>
         </button>
       </div>
       <div class="race-stage" id="gameStage">
@@ -1493,9 +1493,9 @@ html.has-gwave body{background:transparent}
       </div>
       <div class="race-how" data-how="goal" hidden>
         <div class="rh"><span class="rh-art t"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="26" rx="2" class="ln"/><circle cx="32" cy="50" r="5" class="bar"/><path d="M32 44V22M25 29l7-7 7 7" class="ar"/></svg></span><h3>اختاري رياضتك</h3><p>أربع ألعاب: <b>كرة القدم</b> ركلات جزاء، <b>كرة السلة</b> رميات حرة، <b>كرة اليد</b> رمية ٧ أمتار، و<b>البولينج</b> خمسة إطارات.</p></div>
-        <div class="rh"><span class="rh-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 54c4-14 10-26 24-40" class="ar"/><circle cx="20" cy="54" r="4" class="bar"/><path d="M44 14l-2 10M44 14l-10 2" class="ar"/></svg></span><h3>اسحبي وسدّدي</h3><p>اسحبي إصبعك أو الماوس باتجاه الهدف وأفلتي. اتجاه السحب يحدد الزاوية، وسرعته تحدد قوة التسديدة.</p></div>
-        <div class="rh"><span class="rh-art g"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="26" y="8" width="12" height="48" rx="6" class="ln"/><rect x="26" y="26" width="12" height="10" class="bar"/></svg></span><h3>مؤشر القوة</h3><p>في كرة السلة طول السحبة هو القوة: خلّي المؤشر في <b>المنطقة الخضراء</b> وتدخل الكرة. والبولينج: المسي مكان الانطلاق واسحبي لقدّام.</p></div>
-        <div class="rh"><span class="rh-art v"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 48h8V36h-8zM28 48h8V26h-8zM42 48h8V16h-8z" class="bar"/></svg></span><h3>المستويات</h3><p><b>سهل</b> حارسة بطيئة، <b>متوسط</b> تحدٍّ متوازن، و<b>صعب</b> حارسة تقرأ تسديدتك. السترايك بـ <b>+١٠</b> والسبير بـ <b>+٥</b>.</p></div>
+        <div class="rh"><span class="rh-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 54c4-14 10-26 24-40" class="ar"/><circle cx="20" cy="54" r="4" class="bar"/><path d="M44 14l-2 10M44 14l-10 2" class="ar"/></svg></span><h3>اسحبي وشوفي المسار</h3><p>اسحبي إصبعك أو الماوس لفوق: يمين ويسار للاتجاه، والطول للارتفاع والقوة. <b>الخط المنقّط</b> يوريك وين بتروح الكرة، وأفلتي للتسديد.</p></div>
+        <div class="rh"><span class="rh-art g"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="26" y="8" width="12" height="48" rx="6" class="ln"/><rect x="26" y="26" width="12" height="10" class="bar"/></svg></span><h3>اللاعبة تسدّد</h3><p>بعد ما تفلتين تشوفين اللاعبة تركض وتركل، أو ترمي، أو تدحرج كرة البولينج. في كرة السلة خلّي القوس ينزل داخل الحلقة.</p></div>
+        <div class="rh"><span class="rh-art v"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 48h8V36h-8zM28 48h8V26h-8zM42 48h8V16h-8z" class="bar"/></svg></span><h3>المستويات</h3><p><b>سهل</b> المسار كامل، <b>متوسط</b> حارسة أذكى، و<b>صعب</b> مسار قصير وحارسة تقرأ تسديدتك. السترايك بـ <b>+١٠</b> والسبير بـ <b>+٥</b>.</p></div>
       </div>
 
 
@@ -1610,7 +1610,7 @@ function route(){
 /* ---------- games hub (each game loads only when it is picked) ---------- */
 var gamePick=(()=>{try{return (g=>["chess","darts","gold","goal"].includes(g)?g:"race")(localStorage.getItem("yathrib-games-pick"))}catch(e){return "race"}})();
 let gamesOn=false;
-const GAMES={race:{frame:"raceFrame",name:"سباق النجمات",lede:"ثلاث حركات تكفي… والسرعة تزيد كل ما ركضتِ مسافة أطول."},chess:{frame:"chessFrame",name:"شطرنج يثرب",lede:"العبي ضد الكمبيوتر، وتقدّمي من مستوى إلى آخر."},darts:{frame:"dartsFrame",name:"لعبة السهم",lede:"صوّبي بثبات… كل ما صبرتِ قبل الرمية، هدأت يدك أكثر."},gold:{frame:"goldFrame",name:"مَن تحصد الذهب؟",lede:"اقرئي السؤال بهدوء، واستخدمي وسائل المساعدة في الوقت الصح."},goal:{frame:"goalFrame",name:"سجّلي هدف",lede:"أربع رياضات في لعبة وحدة… السحبة الهادية أدق من القوية."}};
+const GAMES={race:{frame:"raceFrame",name:"سباق النجمات",lede:"ثلاث حركات تكفي… والسرعة تزيد كل ما ركضتِ مسافة أطول."},chess:{frame:"chessFrame",name:"شطرنج يثرب",lede:"العبي ضد الكمبيوتر، وتقدّمي من مستوى إلى آخر."},darts:{frame:"dartsFrame",name:"لعبة السهم",lede:"صوّبي بثبات… كل ما صبرتِ قبل الرمية، هدأت يدك أكثر."},gold:{frame:"goldFrame",name:"مَن تحصد الذهب؟",lede:"اقرئي السؤال بهدوء، واستخدمي وسائل المساعدة في الوقت الصح."},goal:{frame:"goalFrame",name:"سجّلي هدف",lede:"أربع رياضات في لعبة وحدة… خلي الخط المنقّط يدلّك على الهدف."}};
 function gamesStats(){
   let best=0,wins=0,dbest=0,gbest=0,goals={};
   try{best=+localStorage.getItem("yathrib-run-best")||0;dbest=+localStorage.getItem("yathrib-darts-best")||0;gbest=+localStorage.getItem("yathrib-gold-best")||0;goals=JSON.parse(localStorage.getItem("yathrib-goal-best")||"{}")||{};const st=JSON.parse(localStorage.getItem("yathrib-chess-stats")||"null");if(st&&st.w)wins=st.w.reduce((a,b)=>a+b,0)}catch(e){}
