@@ -293,7 +293,7 @@ function clearStuck(){stuck.forEach(d=>scene.remove(d));stuck=[]}
 function endTurn(){bestTurn=Math.max(bestTurn,turn);if(turn>=100)popAt(W/2,H*.3,"جولة رائعة! "+AR(turn),"t");if(round>=10){finish();return}round++;dartsLeft=3;turn=0;clearStuck();held.visible=true;drawHud()}
 function finish(){state="over";const rec=score>best;if(rec){best=score;try{localStorage.setItem("yathrib-darts-best",best)}catch(e){}}
   $("oScore").textContent=AR(score);$("oRec").hidden=!rec;$("oTurn").textContent=AR(bestTurn);$("oBull").textContent=AR(bulls);$("oTri").textContent=AR(tris);$("over").hidden=false;if(rec)sfx.bull();
-  if(window.parent!==window)try{window.parent.postMessage({type:"yathrib:darts",best},"*")}catch(e){}}
+  if(window.parent!==window)try{window.parent.postMessage({type:"yathrib:darts",best,played:true,score},"*")}catch(e){}}
 function drawHud(){$("hScore").textContent=AR(score);$("hRound").textContent=AR(round)+" / "+AR(10);[...$("hDarts").children].forEach((d,i)=>d.classList.toggle("used",i>=dartsLeft));$("hBest").textContent=best?AR(best):"—";$("hTurn").innerHTML="الجولة الحالية: <b>"+AR(turn)+"</b>"}
 function start(){intro=0;state="play";round=1;dartsLeft=3;score=0;turn=0;bestTurn=0;bulls=0;tris=0;clearStuck();flying=null;calm=0;held.visible=true;$("start").hidden=true;$("over").hidden=true;drawHud()}
 function drawLv(){[...$("lv").children].forEach(b=>b.classList.toggle("on",+b.dataset.l===level))}drawLv();

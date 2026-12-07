@@ -543,7 +543,7 @@ function finishGame(){state="over";crowdOn(false);hidePath();const key=Object.ke
   $("oTitle").textContent=game.name;$("oScore").textContent=AR(score);
   $("oSub").textContent=game===BOWL?"نقطة في ٥ إطارات":(game===BASK?"سلة":"هدف")+" من "+AR(game.tries);
   $("oRec").hidden=!rec||!score;$("over").hidden=false;drawBest();
-  if(window.parent!==window)try{window.parent.postMessage({type:"yathrib:goal",best},"*")}catch(e){}}
+  if(window.parent!==window)try{window.parent.postMessage({type:"yathrib:goal",best,played:true,sub:key,score},"*")}catch(e){}}
 function show(g){conf.visible=false;hidePath();for(const k in GAMES)GAMES[k].grp.visible=GAMES[k]===g;
   const fogs={football:['#0d1a33',45,120],handball:['#121a36',22,60],basketball:['#121a36',18,50],bowling:['#0a0816',22,45]};const f=fogs[g.kind];scene.fog=new THREE.Fog(f[0],f[1],f[2]);scene.background=new THREE.Color(f[0])}
 function startGame(key){audio();sfx.click();game=GAMES[key];score=0;tryN=0;results=[];if(game.setup)game.setup();show(game);game.reset();state="play";camT=0;

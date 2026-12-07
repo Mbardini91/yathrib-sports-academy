@@ -862,7 +862,7 @@ function checkEnd(){
   else { const k = G.keys[G.keys.length - 1]; if (G.keys.filter(x => x === k).length >= 3){ res = 'd'; reason = 'تعادل بتكرار الوضعية ثلاث مرات'; } }
   if (!res) return false;
   G.over = true; G.busy = false;
-  stats[res][G.level]++; saveStats();
+  stats[res][G.level]++; saveStats(); if (window.parent !== window) try { window.parent.postMessage({ type:'yathrib:chess', played:true, score: res === 'w' ? 1 : 0 }, '*'); } catch(e){}
   setStatus(res, reason);
   setTimeout(() => showEnd(res, reason), 700);
   return true;

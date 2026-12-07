@@ -291,7 +291,7 @@ function end(win,reason){
   $("oSub").textContent=win?"مليون نقطة والكأس الذهبية!":"نقطة"+(reason!=="walk"&&!win&&pts?" (نقطة الأمان)":"");
   const f=FACTS[Math.random()*FACTS.length|0];$("oFact").hidden=false;$("oFact").textContent="💡 هل تعرفين؟ "+f;
   $("over").hidden=false;if(win){sfx.win();confetti()}
-  if(window.parent!==window)try{window.parent.postMessage({type:"yathrib:gold",best},"*")}catch(e){}
+  if(window.parent!==window)try{window.parent.postMessage({type:"yathrib:gold",best,played:true,score:pts},"*")}catch(e){}
 }
 function toast(t){const d=document.createElement("div");d.textContent=t;Object.assign(d.style,{position:"fixed",top:"18px",left:"50%",transform:"translateX(-50%)",zIndex:30,background:"rgba(224,176,74,.95)",color:"#1b1206",padding:"8px 16px",borderRadius:"999px",fontWeight:"700",fontSize:"14px"});document.body.appendChild(d);d.animate([{opacity:0,transform:"translate(-50%,-10px)"},{opacity:1,transform:"translate(-50%,0)"}],{duration:300});setTimeout(()=>d.remove(),2200)}
 

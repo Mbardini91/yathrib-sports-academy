@@ -882,7 +882,7 @@ function gameOver(){
   $('goCoins').textContent = S.coins; $('goDist').textContent = Math.floor(S.dist) + ' م';
   $('newRecord').classList.toggle('on', isNew);
   $('hud').classList.remove('on'); show('over', true); SFX.over();
-  tellHost({ type:'yathrib:best', best });
+  tellHost({ type:'yathrib:best', best, played:true, score:sc });
 }
 function pause(on){
   if (on && S.mode === 'playing'){ S.mode = 'paused'; show('pause', true); }

@@ -836,6 +836,48 @@ p{line-height:1.8}
 .spot b{font-weight:700;color:#FFE08A}
 @media (prefers-reduced-motion:reduce){.spot::after{animation:none;display:none}}
 
+
+/* ---------- stats ---------- */
+.st-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:36px 0 30px}
+@media (max-width:860px){.st-hero{grid-template-columns:1fr;gap:18px}}
+.podium{width:100%;max-width:440px;justify-self:center;display:block}
+.st-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(26px,4vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+#kTop{font-size:clamp(18px,2.4vw,24px);line-height:1.3}
+.st-games{display:grid;gap:10px}
+.sg{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:15px}
+.sg .bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
+.sg .bar i{display:block;height:100%;border-radius:999px;background:var(--c,var(--lane));width:0;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.sg em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media (max-width:560px){.sg{grid-template-columns:100px minmax(0,1fr) 52px;font-size:13px}}
+.lb-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scroll-snap-type:x mandatory}
+.lb-tabs button{flex:none;scroll-snap-align:start;font:600 14px var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:40px}
+.lb-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lb li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 16px}
+.lb li .rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.lb li.r1 .rk{background:linear-gradient(140deg,#FFE08A,#C98A12);color:#3a2600}.lb li.r2 .rk{background:linear-gradient(140deg,#F3F5F8,#9AA3B2);color:#20283a}.lb li.r3 .rk{background:linear-gradient(140deg,#F2B48A,#A2582A);color:#fff}
+.lb li b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb li .sc{font-weight:700;font-variant-numeric:tabular-nums}
+.lb li.me{border-color:var(--track);box-shadow:0 0 0 2px color-mix(in srgb,var(--track) 25%,transparent)}
+.lb-empty,.st-off{color:var(--muted);padding:22px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:16px}
+.st-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:900px){.st-cols{grid-template-columns:1fr}}
+.nickbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px 16px;margin-bottom:18px}
+.nickbar label{font-weight:600;font-size:15px}
+.nickbar input,.adm input{font:16px var(--body);padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;width:200px;max-width:100%}
+.nickbar small{color:var(--muted);font-size:13px;flex-basis:100%}
+.nickbar .btn,.adm .btn{padding:9px 18px}
+.adm{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
+.adm form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.adm .err{color:var(--track);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin:18px 0 6px}
+.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.days i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--lane);min-height:3px}
+.days span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.days b{font-size:11px}
 /* honors (gold step) */
 .hon{border-radius:22px;padding:18px;display:grid;gap:14px;background:radial-gradient(120% 120% at 0% 0%,#FFF3C4 0%,transparent 50%),linear-gradient(160deg,color-mix(in srgb,#F7C948 26%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,#F7C948 45%,var(--line));position:relative;overflow:hidden}
 .hon::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 45%,transparent 60%);transform:translateX(120%);animation:spotShine 3.6s ease-in-out infinite 1.2s;pointer-events:none}
@@ -927,7 +969,7 @@ p{line-height:1.8}
 .nimbus-nav{--n-tint:color-mix(in srgb,var(--surface) 55%,rgba(18,27,51,.05));--n-fg:var(--ink);--n-fg-soft:var(--muted);--n-rim:rgba(255,255,255,.75);
   position:relative;display:inline-flex;align-items:center;gap:2px;padding:6px;border-radius:999px;isolation:isolate;order:3;margin-inline:auto;max-width:100%;
   font-family:var(--body);-webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent}
-@media (min-width:1100px){.nimbus-nav{order:0;margin-inline:0}}
+@media (min-width:1641px){.nimbus-nav{order:0;margin-inline:0}}
 .nimbus-nav[data-tone="dark"]{--n-tint:rgba(10,18,40,.35);--n-fg:#F1F7FF;--n-fg-soft:rgba(241,247,255,.66);--n-rim:rgba(255,255,255,.3)}
 .nimbus-glass{position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;background:var(--n-tint);
   -webkit-backdrop-filter:blur(10px) saturate(1.2) brightness(1.06);backdrop-filter:blur(10px) saturate(1.2) brightness(1.06);
@@ -987,7 +1029,8 @@ p{line-height:1.8}
 .bar .brand{flex:none}
 .bar .nimbus-nav{order:0;margin-inline:auto}
 .bar .themebtn{flex:none;order:1}
-@media (max-width:1100px){.bar{flex-wrap:wrap;row-gap:10px}.bar .brand{flex:1 1 calc(100% - 64px);min-width:0}.bar .themebtn{order:0}.bar .nimbus-nav{order:2;margin-inline:auto}}
+@media (max-width:1640px){.bar{flex-wrap:wrap;row-gap:10px}.bar .brand{flex:1 1 calc(100% - 64px);min-width:0}.bar .themebtn{order:0}.bar .nimbus-nav{order:2;margin-inline:auto;max-width:100%}}
+@media (max-width:1000px) and (min-width:621px){.nimbus-item:not([aria-current]) .nimbus-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nimbus-item{padding:0 13px}}
 .board.solo{grid-template-columns:1fr!important}
 
 /* gradient wave background */
@@ -1199,7 +1242,7 @@ html.has-gwave body{background:transparent}
     <nav class="nimbus-nav" data-tone="light" data-gl="on" data-refract="off" aria-label="أقسام المنصة">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nimbus-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="2" result="soft"/><feDisplacementMap in="SourceGraphic" in2="soft" scale="60" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
       <span class="nimbus-glass" aria-hidden="true"></span><canvas class="nimbus-water" aria-hidden="true"></canvas><span class="nimbus-drop" aria-hidden="true"></span>
-      <a class="nimbus-item" href="#home" data-v="home" data-fx="glow" aria-label="الرئيسية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h12V9.6"/><path class="nv-door" d="M10 20v-5h4v5Z"/></svg></span><span class="nimbus-label">الرئيسية</span></a><a class="nimbus-item" href="#about" data-v="about" data-fx="spin" aria-label="عن المركز"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg></span><span class="nimbus-label">عن المركز</span></a><a class="nimbus-item" href="#programs" data-v="programs" data-fx="pop" aria-label="برامج المركز"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span><span class="nimbus-label">برامج المركز</span></a><a class="nimbus-item" href="#play" data-v="play" data-fx="wave" aria-label="مسابقات وفعاليات"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v3.5M8.5 20h7M10 16.5h4V20h-4z"/></svg></span><span class="nimbus-label">مسابقات وفعاليات</span></a><a class="nimbus-item" href="#games" data-v="games" data-fx="spin" aria-label="الألعاب الإلكترونية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7h9a4.5 4.5 0 014.4 5.4l-1 5a2.6 2.6 0 01-4.4 1.3L13.6 16h-3.2l-1.9 2.7a2.6 2.6 0 01-4.4-1.3l-1-5A4.5 4.5 0 017.5 7Z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/></svg></span><span class="nimbus-label">الألعاب الإلكترونية</span></a><a class="nimbus-item" href="#library" data-v="library" data-fx="drop" aria-label="المكتبة الصحية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg></span><span class="nimbus-label">المكتبة الصحية</span></a>
+      <a class="nimbus-item" href="#home" data-v="home" data-fx="glow" aria-label="الرئيسية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h12V9.6"/><path class="nv-door" d="M10 20v-5h4v5Z"/></svg></span><span class="nimbus-label">الرئيسية</span></a><a class="nimbus-item" href="#about" data-v="about" data-fx="spin" aria-label="عن المركز"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg></span><span class="nimbus-label">عن المركز</span></a><a class="nimbus-item" href="#programs" data-v="programs" data-fx="pop" aria-label="برامج المركز"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span><span class="nimbus-label">برامج المركز</span></a><a class="nimbus-item" href="#play" data-v="play" data-fx="wave" aria-label="مسابقات وفعاليات"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v3.5M8.5 20h7M10 16.5h4V20h-4z"/></svg></span><span class="nimbus-label">مسابقات وفعاليات</span></a><a class="nimbus-item" href="#games" data-v="games" data-fx="spin" aria-label="الألعاب الإلكترونية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7h9a4.5 4.5 0 014.4 5.4l-1 5a2.6 2.6 0 01-4.4 1.3L13.6 16h-3.2l-1.9 2.7a2.6 2.6 0 01-4.4-1.3l-1-5A4.5 4.5 0 017.5 7Z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11h.01M17.5 13h.01"/></svg></span><span class="nimbus-label">الألعاب الإلكترونية</span></a><a class="nimbus-item" href="#stats" data-v="stats" data-fx="glow" aria-label="الإحصائيات"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg></span><span class="nimbus-label">الإحصائيات</span></a><a class="nimbus-item" href="#library" data-v="library" data-fx="drop" aria-label="المكتبة الصحية"><span class="nv-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg></span><span class="nimbus-label">المكتبة الصحية</span></a>
     </nav>
     <button type="button" class="themebtn" id="themebtn" aria-label="تبديل الوضع الداكن والفاتح"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
   </header>
@@ -1249,12 +1292,10 @@ html.has-gwave body{background:transparent}
 
   <section class="block">
     <div class="wrap">
-      <div class="head"><h2><span class="hi "><svg class="i" aria-hidden="true"><use href="#i-megaphone"/></svg></span>الإعلانات وآخر الأخبار</h2><p><span class="pill">محتوى مقترح مؤقت</span> يُستبدل بأخبار الأكاديمية الفعلية.</p></div>
+      <div class="head"><h2><span class="hi "><svg class="i" aria-hidden="true"><use href="#i-megaphone"/></svg></span>الإعلانات وآخر الأخبار</h2><p>تُنشر هنا إعلانات الأكاديمية وأخبارها.</p></div>
       <div class="board solo">
         <div class="newslist">
-          <article class="news"><div class="date"><b>١٨</b><span>نوفمبر</span></div><div><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>بطولة</span><h3>دوري الفصول لكرة السلة</h3><p>مباريات بين فصول الأول والثاني الإعدادي، والنهائي بحضور أولياء الأمور.</p></div></article>
-          <article class="news"><div class="date"><b>٢</b><span>ديسمبر</span></div><div><span class="pill teal"><svg class="i" aria-hidden="true"><use href="#i-run"/></svg>فعالية</span><h3>يوم الجري المدرسي</h3><p>جري ومشي جماعي احتفاءً بالعيد الوطني، وكل طالبة تختار مسافتها.</p></div></article>
-          <article class="news"><div class="date"><b>٢٨</b><span>أكتوبر</span></div><div><span class="pill ghost"><svg class="i" aria-hidden="true"><use href="#i-news"/></svg>خبر</span><h3>انطلاق أكاديمية يثرب الرياضية</h3><p>إطلاق المنصة لربط الطالبات وأولياء الأمور والإدارة بأنشطة الأكاديمية.</p></div></article>
+          <p class="news" style="grid-template-columns:1fr;color:var(--muted);text-align:center">لا توجد إعلانات حالياً.</p>
         </div>
       </div>
     </div>
@@ -1453,6 +1494,7 @@ html.has-gwave body{background:transparent}
           <span class="gbody"><span class="gtags"><i>ثلاثية الأبعاد</i><i>٤ ألعاب في لعبة</i></span><b>سجّلي هدف</b><span class="gdesc">كرة القدم، كرة السلة، كرة اليد والبولينج… اسحبي والخط المنقّط يوريك مسار الكرة، وتحدّي الحارسة.</span><span class="gstat" id="goalBest"></span></span>
         </button>
       </div>
+      <form class="nickbar" id="nickForm" autocomplete="off"><label for="nickIn">🏅 لقبك في لوحة المراكز</label><input id="nickIn" maxlength="16" placeholder="مثلاً: نجمة السهم"><button class="btn" type="submit">حفظ</button><a href="#stats" style="font-weight:600">شوفي المراكز ←</a><small id="nickMsg">اختاري لقباً مو اسمك الحقيقي. بدون لقب تنحسب لعبتك في الإحصائيات، لكن ما يطلع اسمك في المراكز.</small></form>
       <div class="race-stage" id="gameStage">
         <iframe id="raceFrame" data-src="game/stars-run.html" title="لعبة سباق النجمات" allow="fullscreen; autoplay" hidden></iframe>
         <iframe id="chessFrame" data-src="game/chess.html" title="لعبة شطرنج يثرب" allow="fullscreen; autoplay" hidden></iframe>
@@ -1499,9 +1541,37 @@ html.has-gwave body{background:transparent}
       </div>
 
 
-      <p class="race-note">نتائجك تُحفظ على جهازك فقط، ولا تُرسل أي بيانات من الألعاب.</p>
+      <p class="race-note">عند انتهاء كل لعبة تُرسل النتيجة واللقب فقط (بدون اسم أو بريد) لحساب الإحصائيات ولوحة المراكز.</p>
     </div>
   </section>
+</main>
+
+<!-- ================= STATS ================= -->
+<main id="v-stats" class="view">
+  <div class="wrap">
+    <div class="st-hero"><div><h1>الإحصائيات ولوحة المراكز</h1><p class="lede">كم مرة لُعبت كل لعبة، ومين متصدّرة كل وحدة. المراكز تظهر باللقب اللي تختاره اللاعبة.</p>
+      <div class="st-kpis"><div class="kpi"><b id="kPlays">—</b><span>مرة لُعبت الألعاب</span></div><div class="kpi"><b id="kPlayers">—</b><span>لاعبة (جهاز)</span></div><div class="kpi"><b id="kTop">—</b><span>اللعبة الأكثر لعباً</span></div></div></div>
+      <svg class="podium" viewBox="0 0 440 300" role="img" aria-label="منصة التتويج">
+        <defs><linearGradient id="pdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#C98A12"/></linearGradient><linearGradient id="pdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F5F8"/><stop offset="1" stop-color="#9AA3B2"/></linearGradient><linearGradient id="pdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B48A"/><stop offset="1" stop-color="#A2582A"/></linearGradient></defs>
+        <ellipse cx="220" cy="284" rx="200" ry="12" fill="currentColor" opacity=".08"/>
+        <rect x="160" y="130" width="120" height="152" rx="10" fill="var(--track)"/><rect x="30" y="180" width="124" height="102" rx="10" fill="var(--lane)"/><rect x="286" y="206" width="124" height="76" rx="10" fill="var(--violet)"/>
+        <text x="220" y="230" text-anchor="middle" font-size="56" font-weight="800" fill="#fff" font-family="IBM Plex Sans Arabic,sans-serif">١</text><text x="92" y="250" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="IBM Plex Sans Arabic,sans-serif">٢</text><text x="348" y="262" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" font-family="IBM Plex Sans Arabic,sans-serif">٣</text>
+        <g transform="translate(220 72)"><path d="M-14-52h12l10 30h-12zM14-52H2l-10 30h12z" fill="var(--track)" opacity=".8"/><circle r="30" fill="url(#pdG)"/><circle r="22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M0-12 3.5-3.6 12.5-3.2 5.5 2.4 8 11 0 6 -8 11 -5.5 2.4 -12.5-3.2 -3.5-3.6Z" fill="#fff" opacity=".85"/></g>
+        <g transform="translate(92 132)"><circle r="24" fill="url(#pdS)"/><circle r="17" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></g>
+        <g transform="translate(348 162)"><circle r="22" fill="url(#pdB)"/><circle r="15" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>
+      </svg></div>
+  </div>
+  <section class="block"><div class="wrap">
+    <div class="head"><h2><span class="hi g"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></span>لوحة المراكز</h2><p>أفضل ١٠ في كل لعبة. الشطرنج بعدد الانتصارات، والباقي بأعلى نتيجة.</p></div>
+    <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="اختاري اللعبة"></div>
+    <ol class="lb" id="lbList"><li class="lb-empty" style="display:block">جارٍ التحميل…</li></ol>
+  </div></section>
+  <section class="block"><div class="wrap st-cols">
+    <div><div class="head"><h2><span class="hi t"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>كم مرة لُعبت كل لعبة</h2></div><div class="st-games" id="stGames"></div></div>
+    <div><div class="head"><h2><span class="hi v"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span>زيارات الموقع (للإدارة)</h2><p>عدد الزوار واستخدام المنصة، برمز الدخول.</p></div>
+      <div class="adm" id="adm"><form id="admForm"><input id="admPass" type="password" placeholder="رمز الإدارة" autocomplete="current-password" aria-label="رمز الإدارة"><button class="btn" type="submit">عرض</button><span class="err" id="admErr" role="alert"></span></form><div id="admOut" hidden></div></div></div>
+  </div></section>
+  <section class="block"><div class="wrap"><p class="race-note">نحسب الزيارات بمعرّف عشوائي محفوظ في المتصفح، بدون أسماء أو بريد أو موقع. الألقاب تُراجع، ونقدر نخفي أي لقب غير مناسب.</p></div></section>
 </main>
 
 <!-- ================= LIBRARY ================= -->
@@ -1576,7 +1646,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 /* ---------- motion helpers ---------- */
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
-const ORDER={home:0,about:1,programs:2,walk:3,students:4,staff:4,parents:4,play:5,games:5.5,library:6,quiz:7};
+const ORDER={home:0,about:1,programs:2,walk:3,students:4,staff:4,parents:4,play:5,games:5.5,stats:5.7,library:6,quiz:7};
 function enter(el,dir){ // dir: +1 = arriving from the inline-end side (RTL: from the left)
   if(!el.animate)return;
   const x=RM.matches?0:dir*24;
@@ -1592,7 +1662,7 @@ document.fonts&&document.fonts.ready.then(moveSeg);
 const chrome=document.getElementById("chrome");
 addEventListener("scroll",()=>chrome.classList.toggle("scrolled",scrollY>4),{passive:true});
 /* ---------- routing ---------- */
-const VIEWS=["home","about","programs","walk","students","staff","parents","play","games","library"];
+const VIEWS=["home","about","programs","walk","students","staff","parents","play","games","stats","library"];
 const NAVOF={walk:"programs",students:"programs",staff:"programs",parents:"programs"};
 let lastView=null;
 function route(){
@@ -1605,6 +1675,7 @@ function route(){
   moveSeg();window.nimbusSync&&window.nimbusSync();
   if(lastView!==null&&lastView!==v){window.scrollTo(0,0);enter(document.getElementById("v-"+v),dir)}
   gamesView(v==="games");
+  window.YS&&YS.view(v);
   lastView=v;
 }
 /* ---------- games hub (each game loads only when it is picked) ---------- */
@@ -1645,6 +1716,7 @@ function gamesView(on){gamesOn=on;gamesStats();showGame(gamePick)}
 addEventListener("message",e=>{
   const rf=document.getElementById("raceFrame"),cf=document.getElementById("chessFrame"),df=document.getElementById("dartsFrame"),gf=document.getElementById("goldFrame"),lf=document.getElementById("goalFrame");
   if(!e.data||!e.data.type)return;
+  if(e.data.played&&window.YS){const map={"yathrib:best":"race","yathrib:chess":"chess","yathrib:darts":"darts","yathrib:gold":"gold","yathrib:goal":"goal-"+e.data.sub};const fr=[...document.querySelectorAll("#gameStage iframe")].some(f=>f.contentWindow===e.source);if(fr&&map[e.data.type])YS.play(map[e.data.type],e.data.score)}
   if((rf&&e.source===rf.contentWindow)||(cf&&e.source===cf.contentWindow)||(df&&e.source===df.contentWindow)||(gf&&e.source===gf.contentWindow)||(lf&&e.source===lf.contentWindow))gamesStats();
 });
 document.querySelectorAll(".gcard").forEach(c=>c.addEventListener("click",()=>{showGame(c.dataset.game);const st=document.getElementById("gameStage");st.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>document.getElementById(GAMES[c.dataset.game].frame).focus(),450)}));
@@ -2364,6 +2436,60 @@ function apply(){const first=new Map(items.map(el=>[el,el.getBoundingClientRect(
     const dx=a.left-b.left,dy=a.top-b.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:420,easing:"cubic-bezier(.22,1,.36,1)"})})}
 chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.classList.toggle("on",x===c));f=c.dataset.f;apply()});
 q.addEventListener("input",apply);
+})();
+</script>
+<script>
+/* ---------- shared stats (Supabase) ---------- */
+(function(){
+const SB="https://qtljarnsotsbzfvxyarj.supabase.co/rest/v1/",KEY="sb_publishable_VMyJK4kO1sG51VbXVLvTdw_XbQwmvTw";
+const ar=n=>Number(n).toLocaleString("ar-EG");
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let vid=ls.get("yathrib-vid");if(!vid||!/^[0-9a-f-]{36}$/.test(vid)){vid=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));ls.set("yathrib-vid",vid)}
+const mobile=matchMedia("(max-width: 760px),(pointer: coarse)").matches;
+function api(path,body){return fetch(SB+path,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body),keepalive:true}).then(r=>{if(!r.ok)return r.text().then(t=>{throw new Error(t)});return r.status===204?null:r.json()})}
+const seen=new Set();
+const BAD=/(ز[ب]|كس|شرم|قحب|حمار|كلب|غبي|fuck|shit|sex)/i;
+function nick(){const n=(ls.get("yathrib-nick")||"").trim();return n.length>=2?n:null}
+const NAMES={race:"سباق النجمات",chess:"شطرنج يثرب",darts:"لعبة السهم",gold:"مَن تحصد الذهب؟","goal-football":"سجّلي هدف · القدم","goal-basketball":"سجّلي هدف · السلة","goal-handball":"سجّلي هدف · اليد","goal-bowling":"سجّلي هدف · البولينج"};
+const COLS={race:"var(--track)",chess:"var(--lane)",darts:"var(--gold)",gold:"var(--violet)","goal-football":"var(--walk)","goal-basketball":"var(--track)","goal-handball":"var(--lane)","goal-bowling":"var(--violet)"};
+const UNIT={chess:"انتصار",gold:"نقطة","goal-football":"هدف","goal-basketball":"سلة","goal-handball":"هدف","goal-bowling":"نقطة",race:"نقطة",darts:"نقطة"};
+window.YS={
+  view(v){if(v==="stats")loadPublic();if(seen.has(v))return;seen.add(v);api("visits",{visitor:vid,view:v,mobile}).catch(()=>{})},
+  play(game,score){score=Math.max(0,Math.floor(+score||0));api("plays",{visitor:vid,game,score,nickname:nick()}).catch(()=>{})}
+};
+// nickname form
+const nf=document.getElementById("nickForm"),ni=document.getElementById("nickIn"),nm=document.getElementById("nickMsg");
+if(nf){ni.value=ls.get("yathrib-nick")||"";nf.addEventListener("submit",e=>{e.preventDefault();const v=ni.value.replace(/[<>"'`\\]/g,"").trim();
+  if(v&&(v.length<2||BAD.test(v))){nm.textContent=v.length<2?"اللقب لازم يكون حرفين أو أكثر.":"اختاري لقباً مناسباً لو سمحتي.";return}
+  ls.set("yathrib-nick",v);nm.textContent=v?"تم حفظ لقبك: «"+v+"». نتايجك الجاية تدخل المراكز 🏅":"تم مسح اللقب. نتايجك تنحسب بدون ما يطلع اسمك."})}
+// public stats
+let data=null,cur="race";const tabs=document.getElementById("lbTabs"),list=document.getElementById("lbList");
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function off(msg){list.innerHTML="";const li=el("li","lb-empty",msg);li.style.display="block";list.append(li);document.getElementById("stGames").innerHTML="";document.getElementById("stGames").append(el("p","st-off",msg))}
+function loadPublic(){api("rpc/get_public_stats",{}).then(d=>{data=d;render()}).catch(()=>off("الإحصائيات تظهر على الموقع المنشور فقط. افتحيه من الرابط الرسمي للمنصة."))}
+function render(){if(!data)return;
+  document.getElementById("kPlays").textContent=ar(data.total_plays||0);document.getElementById("kPlayers").textContent=ar(data.players||0);
+  const g=data.games||{},keys=Object.keys(NAMES),max=Math.max(1,...keys.map(k=>(g[k]||{}).plays||0)),top=keys.slice().sort((a,b)=>((g[b]||{}).plays||0)-((g[a]||{}).plays||0))[0];
+  document.getElementById("kTop").textContent=(g[top]||{}).plays?NAMES[top].replace("سجّلي هدف · ","هدف · "):"—";
+  const box=document.getElementById("stGames");box.innerHTML="";keys.forEach(k=>{const r=el("div","sg");r.style.setProperty("--c",COLS[k]);r.append(el("span","",NAMES[k]));const bar=el("span","bar"),i=el("i");bar.append(i);r.append(bar);r.append(el("em","",ar((g[k]||{}).plays||0)));box.append(r);requestAnimationFrame(()=>i.style.width=(((g[k]||{}).plays||0)/max*100)+"%")});
+  tabs.innerHTML="";keys.forEach(k=>{const b=el("button","",NAMES[k]);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cur);b.onclick=()=>{cur=k;render()};tabs.append(b)});
+  const rows=(data.boards||{})[cur]||[],me=(nick()||"").toLowerCase();list.innerHTML="";
+  if(!rows.length){const li=el("li","lb-empty","ما في مراكز بعد في هذي اللعبة. احفظي لقبك والعبي، وكوني أول وحدة هنا!");li.style.display="block";list.append(li);return}
+  rows.forEach((r,i)=>{const li=el("li",(i<3?"r"+(i+1):"")+(r.nick.toLowerCase()===me?" me":""));li.append(el("span","rk",ar(i+1)));li.append(el("b","",r.nick));li.append(el("span","sc",ar(r.score)+" "+UNIT[cur]));list.append(li)})}
+// admin
+const af=document.getElementById("admForm");
+if(af)af.addEventListener("submit",e=>{e.preventDefault();const pass=document.getElementById("admPass").value,err=document.getElementById("admErr"),out=document.getElementById("admOut");err.textContent="جارٍ التحقق…";
+  api("rpc/get_admin_stats",{pass}).then(d=>{err.textContent="";out.hidden=false;out.innerHTML="";
+    const k=el("div","st-kpis");[[d.visitors,"زائر (جهاز)"],[d.visits,"زيارة للأقسام"],[d.today,"زائر اليوم"],[d.week,"زائر آخر ٧ أيام"],[d.month,"زائر آخر ٣٠ يوم"],[d.visitors?Math.round(d.mobile/d.visitors*100)+"٪":"—","من الجوال"]].forEach(([v,l])=>{const c=el("div","kpi");c.append(el("b","",typeof v==="number"?ar(v):v));c.append(el("span","",l));k.append(c)});out.append(k);
+    const mx=Math.max(1,...d.daily.map(x=>x.v)),days=el("div","days");d.daily.forEach(x=>{const c=el("div");c.append(el("b","",x.v?ar(x.v):""));const i=el("i");i.style.height=(x.v/mx*100)+"%";c.append(i);c.append(el("span","",ar(+x.d.slice(8))));days.append(c)});
+    out.append(el("p","race-note","الزوار في آخر ١٤ يوم")),out.append(days);
+    const VN={home:"الرئيسية",about:"عن المركز",programs:"البرامج",walk:"برنامج المشي",students:"الطالبات",staff:"الهيئة",parents:"أولياء الأمور",play:"المسابقات",games:"الألعاب",stats:"الإحصائيات",library:"المكتبة"};
+    const vs=Object.entries(d.views||{}).sort((a,b)=>b[1]-a[1]),vm=Math.max(1,...vs.map(x=>x[1])),g=el("div","st-games");g.style.marginTop="14px";vs.forEach(([v,n])=>{const r=el("div","sg");r.append(el("span","",VN[v]||v));const bar=el("span","bar"),i=el("i");i.style.width=(n/vm*100)+"%";bar.append(i);r.append(bar);r.append(el("em","",ar(n)));g.append(r)});
+    out.append(el("p","race-note","أكثر الأقسام زيارة")),out.append(g);
+    const h=el("form");h.style.marginTop="18px";const hi=el("input");hi.placeholder="إخفاء لقب غير مناسب";hi.setAttribute("aria-label","إخفاء لقب");const hb=el("button","btn ghost","إخفاء");hb.type="submit";const hm=el("span","err");h.append(hi,hb,hm);
+    h.addEventListener("submit",ev=>{ev.preventDefault();if(!hi.value.trim())return;api("rpc/admin_hide_name",{pass,nick:hi.value}).then(()=>{hm.textContent="تم إخفاء «"+hi.value.trim()+"»";hi.value="";loadPublic()}).catch(()=>hm.textContent="ما قدرنا نخفيه")});out.append(h)})
+  .catch(x=>{out.hidden=true;err.textContent=/password/.test(x.message)?"الرمز غير صحيح.":"ما قدرنا نوصل للإحصائيات. جرّبي من الموقع المنشور."})});
+const cv0=document.querySelector("main.view.on");if(cv0)YS.view(cv0.id.slice(2));
 })();
 </script>
 </body>
