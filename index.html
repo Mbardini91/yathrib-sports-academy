@@ -1096,7 +1096,8 @@ html.has-gwave body{background:transparent}
 .rh-keys em{font-style:normal;font-size:13px;color:var(--muted);margin-inline-start:4px}
 .race-note{margin-top:22px;color:var(--muted);font-size:14px}
 .race-stage iframe[hidden],.race-how[hidden],.race-best[hidden]{display:none}
-.gpick{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.gpick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+@media (max-width:1000px){.gpick{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.gpick{grid-template-columns:1fr;gap:12px}}
 .gcard{display:flex;align-items:stretch;gap:0;text-align:start;border-radius:24px;overflow:hidden;background:var(--surface);border:2px solid transparent;cursor:pointer;
   font:inherit;color:inherit;padding:0;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
@@ -1424,7 +1425,7 @@ html.has-gwave body{background:transparent}
   <div class="wrap">
     <div class="pagehead"><div><h1>الألعاب الإلكترونية</h1><p class="lede">ألعاب تجمع بين الحركة والتفكير، مصمَّمة بروح الأكاديمية. اختاري لعبتك والعبي مباشرة من المنصة، على الكمبيوتر أو الجوال.</p>
       <div class="race-cta"><button class="btn" type="button" id="gamesGo">اختاري لعبتك</button><span class="race-best"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span id="gamesStat"></span></span></div></div>
-      <div class="hero"><img src="img/gate-games.webp" alt="لقطتان من لعبتي سباق النجمات وشطرنج يثرب" width="880" height="660"></div></div>
+      <div class="hero"><img src="img/gate-games.webp" alt="لقطات من ألعاب الأكاديمية" width="880" height="660"></div></div>
   </div>
   <section class="block" id="games-play">
     <div class="wrap">
@@ -1437,11 +1438,15 @@ html.has-gwave body{background:transparent}
         <button class="gcard" type="button" role="tab" data-game="chess" style="--c:var(--lane)">
           <span class="gthumb"><img src="img/game-chess.webp" alt="" width="880" height="660" loading="lazy"></span>
           <span class="gbody"><span class="gtags"><i>ثنائية الأبعاد</i><i>تفكير وتخطيط</i></span><b>شطرنج يثرب</b><span class="gdesc">العبي الشطرنج ضد الكمبيوتر بأربعة مستويات صعوبة، من «مبتدئة» إلى «صعب».</span><span class="gstat" id="chessWins"></span></span>
+        <button class="gcard" type="button" role="tab" data-game="darts" style="--c:var(--gold)">
+          <span class="gthumb"><img src="img/game-darts.webp" alt="" width="880" height="660" loading="lazy"></span>
+          <span class="gbody"><span class="gtags"><i>ثنائية الأبعاد</i><i>تركيز ودقة</i></span><b>لعبة السهم (دارت)</b><span class="gdesc">صوّبي على اللوحة في عشر جولات من ثلاث سهام، واصطادي الثلاثيات والمركز.</span><span class="gstat" id="dartsBest"></span></span>
         </button>
       </div>
       <div class="race-stage" id="gameStage">
         <iframe id="raceFrame" data-src="game/stars-run.html" title="لعبة سباق النجمات" allow="fullscreen; autoplay" hidden></iframe>
         <iframe id="chessFrame" data-src="game/chess.html" title="لعبة شطرنج يثرب" allow="fullscreen; autoplay" hidden></iframe>
+        <iframe id="dartsFrame" data-src="game/darts.html" title="لعبة السهم" allow="fullscreen; autoplay" hidden></iframe>
         <div class="race-poster" aria-hidden="true"><span class="race-spin"></span><b>جارٍ تجهيز اللعبة…</b></div>
         <button class="race-fs" type="button" id="gameFs" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
@@ -1462,6 +1467,13 @@ html.has-gwave body{background:transparent}
         <div class="rh"><span class="rh-art v"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 46h12M28 52h8" class="ar"/><path d="M32 12a14 14 0 00-8 25.5c1.3 1 2 2.4 2 4V42h12v-.5c0-1.6.7-3 2-4A14 14 0 0032 12z" class="ln"/></svg></span><h3>تلميح وتراجع</h3><p>زر <b>التلميح</b> يقترح عليك نقلة جيدة، وزر <b>التراجع</b> يلغي نقلتك الأخيرة لتجرّبي غيرها.</p></div>
         <div class="rh"><span class="rh-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M29.6 8h4.8v6h6v4.6h-6v6h-4.8v-6h-6V14h6z" class="bar"/><path d="M18 54h28l-3-22H21z" class="bar"/></svg></span><h3>الهدف: كش مات</h3><p>حاصري ملك الخصم بحيث لا يستطيع الهروب. وإذا لم يبقَ لأحد نقلة ممكنة، تنتهي المباراة بالتعادل.</p></div>
       </div>
+      <div class="race-how" data-how="darts" hidden>
+        <div class="rh"><span class="rh-art t"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" class="ln"/><path d="M32 6v14M32 44v14M6 32h14M44 32h14" class="ar"/></svg></span><h3>صوّبي</h3><p>حرّكي الماوس، أو اسحبي إصبعك على الجوال. علامة التصويب تهتز شوي مثل اليد الحقيقية.</p></div>
+        <div class="rh"><span class="rh-art g"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" class="ln"/><path d="M32 12a20 20 0 0 1 20 20" class="ar"/></svg></span><h3>اثبتي</h3><p>اضغطي «مسافة» أو اثبتي إصبعك لحظة… الدائرة الخضراء تمتلي ويدك تهدأ.</p></div>
+        <div class="rh"><span class="rh-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52 44 20M44 20l-3 12M44 20l-12 3" class="ar"/><circle cx="48" cy="16" r="6" class="bar"/></svg></span><h3>ارمي</h3><p>اضغطي بالماوس، أو ارفعي إصبعك. عندك ثلاث سهام في كل جولة، وعشر جولات.</p></div>
+        <div class="rh"><span class="rh-art v"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" class="ln"/><circle cx="32" cy="32" r="13" class="ln"/><circle cx="32" cy="32" r="4" class="bar"/></svg></span><h3>النقاط</h3><p>الحلقة الخارجية <b>×٢</b>، والوسطى <b>×٣</b>، والمركز <b>٢٥</b> و<b>٥٠</b>. أعلى رمية: ثلاثي ٢٠ = ٦٠.</p></div>
+      </div>
+
       <p class="race-note">نتائجك تُحفظ على جهازك فقط، ولا تُرسل أي بيانات من الألعاب.</p>
     </div>
   </section>
@@ -1571,17 +1583,18 @@ function route(){
   lastView=v;
 }
 /* ---------- games hub (each game loads only when it is picked) ---------- */
-var gamePick=(()=>{try{return localStorage.getItem("yathrib-games-pick")==="chess"?"chess":"race"}catch(e){return "race"}})();
+var gamePick=(()=>{try{return (g=>["chess","darts"].includes(g)?g:"race")(localStorage.getItem("yathrib-games-pick"))}catch(e){return "race"}})();
 let gamesOn=false;
-const GAMES={race:{frame:"raceFrame",name:"سباق النجمات",lede:"ثلاث حركات تكفي… والسرعة تزيد كل ما ركضتِ مسافة أطول."},chess:{frame:"chessFrame",name:"شطرنج يثرب",lede:"العبي ضد الكمبيوتر، وتقدّمي من مستوى إلى آخر."}};
+const GAMES={race:{frame:"raceFrame",name:"سباق النجمات",lede:"ثلاث حركات تكفي… والسرعة تزيد كل ما ركضتِ مسافة أطول."},chess:{frame:"chessFrame",name:"شطرنج يثرب",lede:"العبي ضد الكمبيوتر، وتقدّمي من مستوى إلى آخر."},darts:{frame:"dartsFrame",name:"لعبة السهم",lede:"صوّبي بثبات… كل ما صبرتِ قبل الرمية، هدأت يدك أكثر."}};
 function gamesStats(){
-  let best=0,wins=0;
-  try{best=+localStorage.getItem("yathrib-run-best")||0;const st=JSON.parse(localStorage.getItem("yathrib-chess-stats")||"null");if(st&&st.w)wins=st.w.reduce((a,b)=>a+b,0)}catch(e){}
+  let best=0,wins=0,dbest=0;
+  try{best=+localStorage.getItem("yathrib-run-best")||0;dbest=+localStorage.getItem("yathrib-darts-best")||0;const st=JSON.parse(localStorage.getItem("yathrib-chess-stats")||"null");if(st&&st.w)wins=st.w.reduce((a,b)=>a+b,0)}catch(e){}
   const n=x=>x.toLocaleString("ar-EG");
   document.getElementById("raceBest").textContent=best?"أفضل نتيجة لك: "+n(best):"لم تلعبي بعد";
   document.getElementById("chessWins").textContent=wins?"انتصاراتك: "+n(wins):"لم تلعبي بعد";
+  const db=document.getElementById("dartsBest");if(db)db.textContent=dbest?"أفضل نتيجة لك: "+n(dbest):"لم تلعبي بعد";
   const gs=document.getElementById("gamesStat"),parts=[];
-  if(best)parts.push("أفضل سباق: "+n(best));if(wins)parts.push("انتصارات الشطرنج: "+n(wins));
+  if(best)parts.push("أفضل سباق: "+n(best));if(wins)parts.push("انتصارات الشطرنج: "+n(wins));if(dbest)parts.push("أفضل سهم: "+n(dbest));
   gs.textContent=parts.join(" · ");gs.parentNode.hidden=!parts.length;
 }
 function post(id,msg){const f=document.getElementById(id);if(f&&f.getAttribute("src")&&f.contentWindow)f.contentWindow.postMessage(msg,"*")}
@@ -1602,9 +1615,9 @@ function showGame(g){
 }
 function gamesView(on){gamesOn=on;gamesStats();showGame(gamePick)}
 addEventListener("message",e=>{
-  const rf=document.getElementById("raceFrame"),cf=document.getElementById("chessFrame");
+  const rf=document.getElementById("raceFrame"),cf=document.getElementById("chessFrame"),df=document.getElementById("dartsFrame");
   if(!e.data||!e.data.type)return;
-  if((rf&&e.source===rf.contentWindow)||(cf&&e.source===cf.contentWindow))gamesStats();
+  if((rf&&e.source===rf.contentWindow)||(cf&&e.source===cf.contentWindow)||(df&&e.source===df.contentWindow))gamesStats();
 });
 document.querySelectorAll(".gcard").forEach(c=>c.addEventListener("click",()=>{showGame(c.dataset.game);const st=document.getElementById("gameStage");st.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>document.getElementById(GAMES[c.dataset.game].frame).focus(),450)}));
 document.getElementById("gamesGo").addEventListener("click",()=>document.querySelector(".gpick").scrollIntoView({behavior:"smooth",block:"start"}));
