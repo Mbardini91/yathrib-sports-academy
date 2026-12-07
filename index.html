@@ -878,6 +878,32 @@ p{line-height:1.8}
 .days i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--lane);min-height:3px}
 .days span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .days b{font-size:11px}
+
+/* ---------- members area ---------- */
+.mb-wrap{display:grid;gap:22px;padding:30px 0 60px}
+.mb-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.mb-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.mb-head h1{font-size:clamp(28px,4vw,40px);margin:0}
+.mb-form{display:grid;gap:14px;max-width:680px}
+.mb-form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.mb-form input,.mb-form select,.mb-form textarea{font:16px var(--body);padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.mb-form textarea{min-height:90px;resize:vertical}
+.mb-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.mb-2{grid-template-columns:1fr}}
+.mb-ppl{display:grid;gap:8px}
+.mb-ppl div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 40px;gap:8px}
+.mb-ppl button,.mb-x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.mb-msg{font-size:14px;min-height:20px}.mb-msg.ok{color:var(--walk)}.mb-msg.err{color:var(--track)}
+.mb-note{font-size:13px;color:var(--muted);background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:12px;padding:10px 14px}
+.mb-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mb-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--bg)}
+.mb-list b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb-list small{color:var(--muted);font-size:12px}
+.mb-k{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--lane) 15%,transparent);color:var(--lane);white-space:nowrap}
+.mb-k.event{background:color-mix(in srgb,var(--walk) 15%,transparent);color:var(--walk)}.mb-k.honor{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}.mb-k.achievement{background:color-mix(in srgb,var(--track) 14%,transparent);color:var(--track)}
+.mb-acts{display:flex;gap:6px;flex-wrap:wrap}
+.mb-acts .btn{padding:6px 12px;font-size:13px}
+.footlink{font-weight:600}
 /* honors (gold step) */
 .hon{border-radius:22px;padding:18px;display:grid;gap:14px;background:radial-gradient(120% 120% at 0% 0%,#FFF3C4 0%,transparent 50%),linear-gradient(160deg,color-mix(in srgb,#F7C948 26%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,#F7C948 45%,var(--line));position:relative;overflow:hidden}
 .hon::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 45%,transparent 60%);transform:translateX(120%);animation:spotShine 3.6s ease-in-out infinite 1.2s;pointer-events:none}
@@ -1563,6 +1589,11 @@ html.has-gwave body{background:transparent}
   </div>
 </main>
 
+<!-- ================= MEMBERS ================= -->
+<main id="v-members" class="view">
+  <div class="wrap mb-wrap" id="mb"><div class="mb-card"><p class="race-note">جارٍ التحميل…</p></div></div>
+</main>
+
 <!-- ================= LIBRARY ================= -->
 <main id="v-library" class="view">
   <div class="wrap">
@@ -1621,6 +1652,7 @@ html.has-gwave body{background:transparent}
 </main>
 <div class="wrap">
   <footer>
+    <span><a class="footlink" href="#members">🔐 دخول الأعضاء</a></span>
     <span>أكاديمية يثرب الرياضية · مدرسة يثرب الإعدادية للبنات · مملكة البحرين</span>
     <span>مصادر التقويم: <a href="https://gdnonline.com/Details/1397274/Parents-can-now-plan-for-new-academic-year">GDN — العام الدراسي</a> · <a href="https://www.officeholidays.com/countries/bahrain/national_day.php">Office Holidays</a> · <a href="https://holidaydb.com/guides/public-holidays/bahrain/2027">HolidayDB</a> · <a href="https://www.gdnonline.com/Details/1406642">GDN — الفورمولا ١</a> · <a href="https://www.un.org/en/observances/sport-day">الأمم المتحدة</a></span>
   </footer>
@@ -1635,7 +1667,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 /* ---------- motion helpers ---------- */
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
-const ORDER={home:0,about:1,programs:2,walk:3,students:4,staff:4,parents:4,play:5,games:5.5,library:6,stats:6.5,quiz:7};
+const ORDER={home:0,about:1,programs:2,walk:3,students:4,staff:4,parents:4,play:5,games:5.5,library:6,stats:6.5,members:7,quiz:7};
 function enter(el,dir){ // dir: +1 = arriving from the inline-end side (RTL: from the left)
   if(!el.animate)return;
   const x=RM.matches?0:dir*24;
@@ -1651,7 +1683,7 @@ document.fonts&&document.fonts.ready.then(moveSeg);
 const chrome=document.getElementById("chrome");
 addEventListener("scroll",()=>chrome.classList.toggle("scrolled",scrollY>4),{passive:true});
 /* ---------- routing ---------- */
-const VIEWS=["home","about","programs","walk","students","staff","parents","play","games","stats","library"];
+const VIEWS=["home","about","programs","walk","students","staff","parents","play","games","stats","library","members"];
 const NAVOF={walk:"programs",students:"programs",staff:"programs",parents:"programs"};
 let lastView=null;
 function route(){
@@ -1665,6 +1697,7 @@ function route(){
   if(lastView!==null&&lastView!==v){window.scrollTo(0,0);enter(document.getElementById("v-"+v),dir)}
   gamesView(v==="games");
   window.YS&&YS.view(v);
+  if(v==="members")window.YM&&YM.open();
   lastView=v;
 }
 /* ---------- games hub (each game loads only when it is picked) ---------- */
@@ -1828,6 +1861,8 @@ function drawCal(){
   ml.innerHTML=list.length?list.map(evLine).join(""):`<p class="src">${sel?"لا مناسبات في هذا اليوم.":"لا مناسبات ضمن التصنيفات المختارة هذا الشهر."}</p>`;
 }
 drawCal();
+window.YCAL={add(list){list.forEach(x=>{x.S=D(x.s);x.E=x.e?D(x.e):x.S;EV.push(x)});drawCal()}};
+window.dispatchEvent(new Event("ycal-ready"));
 
 
 /* ---------- spring + swipe (calendar) ---------- */
@@ -2186,7 +2221,7 @@ function open(card){
   document.getElementById("pd-ico").innerHTML=card.querySelector(".bico").innerHTML;
   document.getElementById("pd-title").textContent=card.querySelector("h3").textContent;
   document.getElementById("pd-desc").textContent=card.querySelector(".bbody p").textContent;
-  const det=document.getElementById("pd-det");det.replaceChildren(card.querySelector("template.pdet").content.cloneNode(true));
+  const det=document.getElementById("pd-det");det.replaceChildren(card.querySelector("template.pdet").content.cloneNode(true));window.YCMS&&YCMS.decorate(card.dataset.id,det);
   const g=det.querySelector(".pgoals");if(g)g.open=true;D.showModal();
 }
 document.querySelectorAll(".pb").forEach(card=>{
@@ -2446,6 +2481,102 @@ function loadPublic(){const set=(id,v)=>{const e=document.getElementById(id);if(
   Promise.all([api("rpc/get_public_stats",{}),api("rpc/get_visit_stats",{})]).then(([p,v])=>{set("kPlays",p.total_plays||0);set("kPlayers",p.players||0);set("kVisitors",v.visitors||0);set("kToday",v.today||0)})
   .catch(()=>{const n=document.getElementById("stNote");if(n)n.textContent="الإحصائيات تظهر على الموقع المنشور فقط."})}
 const cv0=document.querySelector("main.view.on");if(cv0)YS.view(cv0.id.slice(2));
+})();
+</script>
+<script>
+/* ---------- members: accounts + additions (Supabase) ---------- */
+(function(){
+const BASE="https://qtljarnsotsbzfvxyarj.supabase.co",KEY="sb_publishable_VMyJK4kO1sG51VbXVLvTdw_XbQwmvTw",DOM="@members.yathrib-academy.app";
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const PROG={"yathrib-stars":"برنامج نجمات يثرب","challenge":"برنامج قد التحدي؟!","walk":"برنامج المشي من أجل صحة أفضل","gold-step":"برنامج خطوة من ذهب","bh-morning":"برنامج صباحي بحريني","fun-hour":"برنامج ساعة مرح","talent":"برنامج بموهبتي أرتقي","free":"برنامج أتحرر من قيودي وأنطلق","timeout":"برنامج TIME OUT","academy":"برنامج أكاديمية يثرب الرياضية"};
+const CATS={sc:"المدرسة",wk:"فعاليات المشي",bh:"رياضة بحرينية",ar:"عربية وخليجية",gl:"عالمية",off:"إجازة رسمية"};
+const TAGS={"خبر":["ghost","news"],"فعالية":["teal","run"],"بطولة":["","trophy"],"تنبيه":["","megaphone"]};
+const KIND={announcement:"إعلان",event:"فعالية تقويم",honor:"تكريم",achievement:"إنجاز"};
+const PLACE={1:["gold","المركز الأول"],2:["silver","المركز الثاني"],3:["bronze","المركز الثالث"],4:["silver4","المركز الرابع"]};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const D=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const medal=(kind,num)=>`<svg class="medal hon-m" viewBox="0 0 64 84" aria-hidden="true"><path d="M14 0h14l10 36H24z" fill="url(#mg-rib-a)"/><path d="M50 0H36L26 36h14z" fill="url(#mg-rib-b)"/><path d="M26 36h12l-2 6h-8z" fill="#00000030"/><circle cx="32" cy="57" r="25" fill="url(#mg-${kind}-edge)"/><circle cx="32" cy="57" r="21" fill="url(#mg-${kind})"/><circle cx="32" cy="57" r="16.5" fill="none" stroke="url(#mg-${kind}-edge)" stroke-width="1.6" opacity=".7"/><ellipse cx="24" cy="46" rx="9" ry="5" fill="#fff" opacity=".45" transform="rotate(-30 24 46)"/><text x="32" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="url(#mg-${kind}-edge)" font-family="IBM Plex Sans Arabic,sans-serif">${ar(num)}</text></svg>`;
+
+/* ----- session ----- */
+let sess=ls.get("yathrib-sess"),me=null;
+async function authReq(path,body,method="POST",token){const r=await fetch(BASE+"/auth/v1/"+path,{method,headers:{apikey:KEY,"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||"error");return j}
+function keep(j){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id};ls.set("yathrib-sess",sess)}
+async function token(){if(!sess)return null;if(Date.now()>sess.exp-60000){try{keep(await authReq("token?grant_type=refresh_token",{refresh_token:sess.rt}))}catch(e){sess=null;ls.set("yathrib-sess",null);return null}}return sess.at}
+async function rest(method,path,body){const t=await token();const r=await fetch(BASE+"/rest/v1/"+path,{method,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=representation",...(t?{Authorization:"Bearer "+t}:{})},body:body?JSON.stringify(body):undefined});
+  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.hint))||txt||"error");return j}
+
+/* ----- public rendering ----- */
+let POSTS=[];
+function newsItem(p){const d=D(p.date),a=el("article","news"),dt=el("div","date");dt.append(el("b","",ar(d.getDate())),el("span","",MON[d.getMonth()]));const tg=TAGS[p.tag]||TAGS["خبر"];
+  const box=el("div"),pill=el("span","pill "+tg[0]);pill.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-${tg[1]}"/></svg>`;pill.append(document.createTextNode(p.tag||"خبر"));box.append(pill,el("h3","",p.title));if(p.body)box.append(el("p","",p.body));a.append(dt,box);return a}
+function renderNews(){const nl=document.querySelector("#v-home .newslist");if(!nl)return;const list=POSTS.filter(p=>p.kind==="announcement").sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  if(!list.length)return;nl.replaceChildren(...list.slice(0,8).map(newsItem))}
+const evIds=new Set();function renderEvents(){if(!window.YCAL)return;const ev=POSTS.filter(p=>p.kind==="event"&&!evIds.has(p.id)).map(p=>{evIds.add(p.id);return{s:p.date,e:p.end_date||undefined,t:p.title,c:CATS[p.tag]?p.tag:"sc"}});if(ev.length)YCAL.add(ev)}
+addEventListener("ycal-ready",renderEvents);
+function honorSec(p){const d=D(p.date),sec=el("section","hon");const top=el("div","hon-top");top.innerHTML='<span class="hon-steps" aria-hidden="true">🏅</span>';const mid=el("div");mid.append(el("span","spot-k","تكريم · "+MON[d.getMonth()]+" "+ar(d.getFullYear())),el("h4","",p.title));top.append(mid);top.insertAdjacentHTML("beforeend",'<span class="hon-tro" aria-hidden="true">🏆</span>');
+  const ul=el("ul");(p.people||[]).forEach(x=>{const li=el("li");li.innerHTML=medal("gold",1);const b=el("div");b.append(el("b","",x.name||""));if(x.role){const r=el("span","hon-r");r.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-star"/></svg>';r.append(document.createTextNode(x.role));b.append(r)}li.append(b);ul.append(li)});sec.append(top,ul);return sec}
+function achItem(p){const pl=PLACE[p.place]||PLACE[1],li=el("li","ach-i "+pl[0]);li.innerHTML=medal(pl[0],p.place);const b=el("div");b.append(el("b","",pl[1]),el("p","",p.title+(p.body?" · "+p.body:"")));li.append(b);return li}
+window.YCMS={decorate(id,det){
+  const hs=POSTS.filter(p=>p.kind==="honor"&&p.program===id).sort((a,b)=>b.date.localeCompare(a.date));
+  if(hs.length){const first=det.querySelector(".hon");hs.forEach(h=>{const s=honorSec(h);first?det.insertBefore(s,first):det.append(s)})}
+  const as=POSTS.filter(p=>p.kind==="achievement"&&p.program===id).sort((a,b)=>a.place-b.place||b.date.localeCompare(a.date));
+  if(as.length){let ul=det.querySelector(".ach ul");if(!ul){const sec=el("section","ach");sec.innerHTML='<h4><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>إنجازات البرنامج</h4>';ul=el("ul");sec.append(ul);det.append(sec)}as.slice().reverse().forEach(a=>ul.prepend(achItem(a)))}}};
+async function loadPosts(){try{POSTS=await rest("GET","posts?select=*&order=date.desc,id.desc&limit=500")||[];renderNews();renderEvents()}catch(e){}}
+loadPosts();
+
+/* ----- members area ----- */
+const box=()=>document.getElementById("mb");
+function msg(m,t,k){m.textContent=t;m.className="mb-msg "+(k||"")}
+const ERR=e=>{const t=e.message||"";if(/Invalid login/i.test(t))return"اسم المستخدم أو كلمة المرور غير صحيحة.";if(/taken/.test(t))return"اسم المستخدم مستخدم من قبل.";if(/bad username/.test(t))return"اسم المستخدم بالإنجليزي: حروف صغيرة وأرقام و . _ - (٣ إلى ٢٠).";if(/short password/.test(t)||/Password should/i.test(t))return"كلمة المرور لازم ٨ أحرف أو أكثر.";if(/Failed to fetch|NetworkError|Load failed/i.test(t))return"ما قدرنا نتصل. لوحة الأعضاء تشتغل على الموقع المنشور.";return"صار خطأ: "+t}
+function loginView(){const b=box();b.replaceChildren();const c=el("div","mb-card");c.append(el("h1","","دخول الأعضاء"),el("p","race-note","للأعضاء المسجلين فقط: إضافة الإعلانات وفعاليات التقويم والتكريمات والإنجازات."));
+  const f=el("form","mb-form");f.innerHTML='<label>اسم المستخدم<input name="u" autocomplete="username" required dir="ltr"></label><label>كلمة المرور<input name="p" type="password" autocomplete="current-password" required dir="ltr"></label><button class="btn" type="submit">دخول</button>';const m=el("p","mb-msg");f.append(m);c.append(f);b.append(c);
+  f.addEventListener("submit",async e=>{e.preventDefault();msg(m,"جارٍ الدخول…");try{keep(await authReq("token?grant_type=password",{email:f.u.value.trim().toLowerCase()+DOM,password:f.p.value}));await panel()}catch(x){msg(m,ERR(x),"err")}})}
+async function logout(){try{const t=await token();if(t)await authReq("logout",{},"POST",t)}catch(e){}sess=null;me=null;ls.set("yathrib-sess",null);loginView()}
+let tab="announcement";
+async function panel(){try{me=await rest("POST","rpc/me",{})}catch(e){me=null}
+  if(!me){if(sess){sess=null;ls.set("yathrib-sess",null)}loginView();const m=box().querySelector(".mb-msg");if(m)msg(m,"الحساب غير مفعّل أو انتهت الجلسة.","err");return}
+  const b=box();b.replaceChildren();
+  const head=el("div","mb-card mb-head");const h=el("div");h.append(el("h1","","لوحة الأعضاء"),el("p","race-note","أهلاً "+me.name+(me.role==="admin"?" · مديرة/مدير المنصة":" · عضو")));
+  const acts=el("div","mb-acts");const pw=el("button","btn ghost","تغيير كلمة المرور");pw.type="button";const lo=el("button","btn","خروج");lo.type="button";lo.onclick=logout;acts.append(pw,lo);head.append(h,acts);b.append(head);
+  const pwc=el("div","mb-card");pwc.hidden=true;const pf=el("form","mb-form");pf.innerHTML='<label>كلمة المرور الجديدة<input name="p" type="password" minlength="8" required dir="ltr" autocomplete="new-password"></label><button class="btn" type="submit">حفظ</button>';const pm=el("p","mb-msg");pf.append(pm);pwc.append(pf);b.append(pwc);
+  pw.onclick=()=>pwc.hidden=!pwc.hidden;pf.addEventListener("submit",async e=>{e.preventDefault();try{await authReq("user",{password:pf.p.value},"PUT",await token());msg(pm,"تم تغيير كلمة المرور ✓","ok");pf.reset()}catch(x){msg(pm,ERR(x),"err")}});
+  const card=el("div","mb-card");const tabs=el("div","lb-tabs");tabs.setAttribute("role","tablist");const T={announcement:"إضافة إعلان",event:"فعالية في التقويم",honor:"تكريم في برنامج",achievement:"إنجاز / مركز"};if(me.role==="admin")T.members="الأعضاء";
+  const body=el("div");Object.entries(T).forEach(([k,v])=>{const bt=el("button","",v);bt.type="button";bt.setAttribute("role","tab");bt.setAttribute("aria-selected",k===tab);bt.onclick=()=>{tab=k;[...tabs.children].forEach(x=>x.setAttribute("aria-selected",x===bt));drawTab(body)};tabs.append(bt)});card.append(tabs,body);b.append(card);drawTab(body);
+  const lc=el("div","mb-card");lc.append(el("h2","","الإضافات المنشورة"));const ul=el("ul","mb-list");lc.append(ul);b.append(lc);drawList(ul)}
+function opts(o,sel){return Object.entries(o).map(([k,v])=>`<option value="${k}"${k===sel?" selected":""}>${v}</option>`).join("")}
+function drawTab(body){body.replaceChildren();const f=el("form","mb-form"),m=el("p","mb-msg");
+  if(tab==="members")return drawMembers(body);
+  const progSel=`<label>البرنامج<select name="program" required>${opts(PROG,tab==="achievement"?"talent":"gold-step")}</select></label>`;
+  if(tab==="announcement")f.innerHTML=`<label>العنوان<input name="title" required maxlength="140"></label><label>النص (اختياري)<textarea name="body" maxlength="600"></textarea></label><div class="mb-2"><label>التاريخ<input name="date" type="date" required value="${todayStr()}"></label><label>النوع<select name="tag">${opts({"خبر":"خبر","فعالية":"فعالية","بطولة":"بطولة","تنبيه":"تنبيه"})}</select></label></div>`;
+  if(tab==="event")f.innerHTML=`<label>اسم الفعالية<input name="title" required maxlength="140"></label><div class="mb-2"><label>من تاريخ<input name="date" type="date" required value="${todayStr()}"></label><label>إلى تاريخ (اختياري)<input name="end_date" type="date"></label></div><label>التصنيف في التقويم<select name="tag">${opts(CATS,"sc")}</select></label>`;
+  if(tab==="honor"){f.innerHTML=`${progSel}<label>عنوان التكريم<input name="title" required maxlength="140" placeholder="مثلاً: أكثر المشاركين تحقيقاً لأكبر عدد من الخطوات"></label><label>الشهر<input name="month" type="month" required value="${todayStr().slice(0,7)}"></label><div><b style="font-size:14px">المكرَّمون</b><p class="race-note" style="margin:4px 0 8px">الاسم والفئة (مثلاً: الهيئة التعليمية، أول إعدادي)</p><div class="mb-ppl" id="ppl"></div><button type="button" class="btn ghost" id="addP" style="margin-top:8px">+ إضافة اسم</button></div><p class="mb-note">قبل نشر اسم طالبة، تأكدي من موافقة ولي أمرها.</p>`;
+    const ppl=f.querySelector("#ppl"),row=()=>{const d=el("div");d.innerHTML='<input placeholder="الاسم" maxlength="60"><input placeholder="الفئة" maxlength="40"><button type="button" aria-label="حذف">×</button>';d.querySelector("button").onclick=()=>d.remove();ppl.append(d)};row();f.querySelector("#addP").onclick=row}
+  if(tab==="achievement")f.innerHTML=`${progSel}<div class="mb-2"><label>المركز<select name="place">${opts({1:"المركز الأول 🥇",2:"المركز الثاني 🥈",3:"المركز الثالث 🥉",4:"المركز الرابع"},"1")}</select></label><label>التاريخ<input name="date" type="date" required value="${todayStr()}"></label></div><label>المسابقة<input name="title" required maxlength="140" placeholder="مثلاً: بطولة نط الحبل على مستوى المدارس الإعدادية"></label><label>التفاصيل (اختياري)<input name="body" maxlength="600" placeholder="مثلاً: فردي · الطالبة …"></label><p class="mb-note">قبل نشر اسم طالبة، تأكدي من موافقة ولي أمرها.</p>`;
+  const sb=el("button","btn","نشر");sb.type="submit";f.append(sb,m);body.append(f);
+  f.addEventListener("submit",async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));const row={kind:tab,title:(v.title||"").trim()};
+    if(tab==="announcement"){Object.assign(row,{body:(v.body||"").trim()||null,date:v.date,tag:v.tag})}
+    if(tab==="event"){Object.assign(row,{date:v.date,end_date:v.end_date||null,tag:v.tag});if(row.end_date&&row.end_date<row.date)return msg(m,"تاريخ النهاية قبل البداية.","err")}
+    if(tab==="honor"){const people=[...f.querySelectorAll("#ppl>div")].map(d=>{const i=d.querySelectorAll("input");return{name:i[0].value.trim(),role:i[1].value.trim()}}).filter(x=>x.name);if(!people.length)return msg(m,"أضيفي اسم واحد على الأقل.","err");Object.assign(row,{program:v.program,date:v.month+"-01",people})}
+    if(tab==="achievement"){Object.assign(row,{program:v.program,place:+v.place,date:v.date,body:(v.body||"").trim()||null})}
+    sb.disabled=true;msg(m,"جارٍ النشر…");try{await rest("POST","posts",row);msg(m,"تم النشر ✓ ويظهر الحين للكل.","ok");f.reset();if(tab==="honor"){drawTab(body)}await refresh()}catch(x){msg(m,ERR(x),"err")}sb.disabled=false})}
+async function refresh(){await loadPosts();const ul=box().querySelector(".mb-list");if(ul)drawList(ul)}
+function drawList(ul){ul.replaceChildren();if(!POSTS.length){ul.append(el("li","", "ما في إضافات بعد."));return}
+  POSTS.forEach(p=>{const li=el("li");li.append(el("span","mb-k "+p.kind,KIND[p.kind]));const mid=el("div");mid.append(el("b","",p.title));const d=D(p.date);mid.append(el("small","",ar(d.getDate())+" "+MON[d.getMonth()]+" "+ar(d.getFullYear())+(p.program?" · "+PROG[p.program]:"")+(p.author_name?" · أضافتها: "+p.author_name:"")));li.append(mid);
+    if(me&&(me.role==="admin"||(sess&&p.author===sess.uid))){const x=el("button","mb-x","🗑");x.type="button";x.setAttribute("aria-label","حذف");x.onclick=async()=>{if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="تأكيد؟";x.style.width="auto";return}try{await rest("DELETE","posts?id=eq."+p.id);await refresh()}catch(e){x.textContent="✕"}};li.append(x)}else li.append(el("span"));ul.append(li)})}
+async function drawMembers(body){body.replaceChildren();const f=el("form","mb-form");f.innerHTML='<h3 style="margin:0">إضافة عضو</h3><div class="mb-2"><label>الاسم الظاهر<input name="n" required maxlength="40" placeholder="مثلاً: أ. دانة"></label><label>اسم المستخدم (إنجليزي)<input name="u" required dir="ltr" pattern="[a-z0-9._-]{3,20}" placeholder="dana"></label></div><div class="mb-2"><label>كلمة مرور مؤقتة<input name="p" required minlength="8" dir="ltr"></label><label>الصلاحية<select name="r"><option value="editor">عضو (إضافة فقط)</option><option value="admin">مدير (كل الصلاحيات)</option></select></label></div><button class="btn" type="submit">إنشاء الحساب</button>';
+  const gen=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>"abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%56]).join("");f.p.value=gen();const m=el("p","mb-msg");f.append(m);body.append(f);
+  const ul=el("ul","mb-list");ul.style.marginTop="20px";body.append(ul);
+  f.addEventListener("submit",async e=>{e.preventDefault();try{await rest("POST","rpc/admin_add_member",{p_username:f.u.value.trim().toLowerCase(),p_name:f.n.value.trim(),p_password:f.p.value,p_role:f.r.value});msg(m,"تم ✓ أرسل للعضو: اسم المستخدم «"+f.u.value.trim().toLowerCase()+"» وكلمة المرور «"+f.p.value+"»، ويقدر يغيّرها بعد الدخول.","ok");f.reset();f.p.value=gen();list()}catch(x){msg(m,ERR(x),"err")}});
+  async function list(){ul.replaceChildren();let rows=[];try{rows=await rest("POST","rpc/admin_list_members",{})}catch(e){ul.append(el("li","",ERR(e)));return}
+    rows.forEach(r=>{const li=el("li");li.append(el("span","mb-k"+(r.role==="admin"?" honor":""),r.role==="admin"?"مدير":"عضو"));const mid=el("div");mid.append(el("b","",r.display_name+(r.active?"":" (موقوف)")),el("small","",r.username+" · "+ar(r.posts)+" إضافة"));li.append(mid);
+      const a=el("div","mb-acts");if(sess&&r.user_id!==sess.uid){const t=el("button","btn ghost",r.active?"إيقاف":"تفعيل");t.type="button";t.onclick=async()=>{await rest("POST","rpc/admin_set_member",{p_user:r.user_id,p_active:!r.active,p_role:null}).catch(()=>{});list()};
+        const rp=el("button","btn ghost","كلمة مرور جديدة");rp.type="button";rp.onclick=async()=>{const np=gen();try{await rest("POST","rpc/admin_reset_password",{p_user:r.user_id,p_password:np});msg(m,"كلمة المرور الجديدة لـ "+r.display_name+": «"+np+"»","ok")}catch(e){msg(m,ERR(e),"err")}};a.append(t,rp)}li.append(a);ul.append(li)})}
+  list()}
+window.YM={open(){sess?panel():loginView()}};
+if(location.hash==="#members")YM.open();
 })();
 </script>
 </body>
