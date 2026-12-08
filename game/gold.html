@@ -19,6 +19,7 @@ body{font-family:var(--font);color:var(--ink);overflow:hidden;-webkit-user-selec
   background:radial-gradient(1000px 520px at 50% -8%,rgba(224,176,74,.22),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(79,179,198,.14),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(163,139,235,.14),transparent 60%),var(--bg)}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* spotlight beams */
+html,body{overflow-x:hidden}
 .beams{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .beams i{position:absolute;top:-20%;width:26vw;height:140%;background:linear-gradient(rgba(255,224,138,.12),transparent 70%);transform-origin:top center;filter:blur(8px);animation:sweep 9s ease-in-out infinite}
 .beams i:nth-child(1){left:8%;transform:rotate(18deg)}.beams i:nth-child(2){right:8%;transform:rotate(-18deg);animation-delay:-4.5s}
