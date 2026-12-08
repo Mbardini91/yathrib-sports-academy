@@ -2606,7 +2606,7 @@ const MON=["يناير","فبراير","مارس","أبريل","مايو","يو�
 const PROG={"yathrib-stars":"برنامج نجمات يثرب","challenge":"برنامج قد التحدي؟!","walk":"برنامج المشي من أجل صحة أفضل","gold-step":"برنامج خطوة من ذهب","bh-morning":"برنامج صباحي بحريني","fun-hour":"برنامج ساعة مرح","talent":"برنامج بموهبتي أرتقي","free":"برنامج أتحرر من قيودي وأنطلق","timeout":"برنامج TIME OUT","academy":"برنامج أكاديمية يثرب الرياضية"};
 const CATS={sc:"المدرسة",wk:"فعاليات المشي",bh:"رياضة بحرينية",ar:"عربية وخليجية",gl:"عالمية",off:"إجازة رسمية"};
 const TAGS={"خبر":["ghost","news"],"فعالية":["teal","run"],"بطولة":["","trophy"],"مسابقة":["violet","question"],"تنبيه":["","megaphone"],"أخرى":["ghost","flag"]};
-const NTABS=[["الكل","الكل"],["خبر","الأخبار"],["فعالية","الفعاليات"],["بطولة","البطولات"],["مسابقة","المسابقات"],["تنبيه","التنبيهات"],["أخرى","أخرى"]];let nTab="الكل";
+const NTABS=[["الكل","الكل"],["مسابقة","المسابقات"],["خبر","الأخبار"],["فعالية","الفعاليات"],["بطولة","البطولات"],["تنبيه","التنبيهات"],["أخرى","أخرى"]];let nTab="الكل";
 const KIND={announcement:"إعلان",event:"فعالية تقويم",honor:"تكريم",achievement:"إنجاز"};
 const PLACE={1:["gold","المركز الأول"],2:["silver","المركز الثاني"],3:["bronze","المركز الثالث"],4:["silver4","المركز الرابع"]};
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -2648,11 +2648,12 @@ function newsItem(p){const d=D(p.date),a=el("article","news"),dt=el("div","date"
   a.append(dt,box);if(isAdmin())a.append(delBtn(()=>delPost(p)));return a}
 function renderNews(){const nl=document.querySelector("#v-home .newslist");if(!nl)return;const all=POSTS.filter(p=>p.kind==="announcement").sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
   const tg=p=>TAGS[p.tag]?p.tag:"خبر";let tb=document.getElementById("newsTabs");
-  if(!all.length){if(tb)tb.remove();if(nl.querySelector("article.news"))nl.innerHTML='<p class="news" style="grid-template-columns:1fr;color:var(--muted);text-align:center">لا توجد إعلانات حالياً.</p>';return}
   if(!tb){tb=el("div","lb-tabs news-tabs");tb.id="newsTabs";tb.setAttribute("role","tablist");tb.setAttribute("aria-label","أقسام الإعلانات");nl.before(tb)}
-  const n=k=>k==="الكل"?all.length:all.filter(p=>tg(p)===k).length;if(nTab!=="الكل"&&!n(nTab))nTab="الكل";
-  tb.replaceChildren(...NTABS.filter(([k])=>k==="الكل"||n(k)).map(([k,l])=>{const b=el("button");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===nTab);b.append(el("span","",l),el("small","nt-n"," "+ar(n(k))));b.onclick=()=>{nTab=k;renderNews()};return b}));
-  const list=nTab==="الكل"?all.slice(0,8):all.filter(p=>tg(p)===nTab);nl.replaceChildren(...list.map(newsItem))}
+  const n=k=>k==="الكل"?all.length:all.filter(p=>tg(p)===k).length;
+  tb.replaceChildren(...NTABS.map(([k,l])=>{const b=el("button");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===nTab);b.append(el("span","",l),el("small","nt-n"," "+ar(n(k))));b.onclick=()=>{nTab=k;renderNews()};return b}));
+  const list=nTab==="الكل"?all.slice(0,8):all.filter(p=>tg(p)===nTab);
+  if(!list.length){nl.innerHTML='<p class="news" style="grid-template-columns:1fr;color:var(--muted);text-align:center"></p>';nl.firstChild.textContent=nTab==="الكل"?"لا توجد إعلانات حالياً.":"لا توجد إعلانات في هذا القسم حالياً.";return}
+  nl.replaceChildren(...list.map(newsItem))}
 const evIds=new Set();function renderEvents(){if(!window.YCAL)return;const ev=POSTS.filter(p=>p.kind==="event"&&!evIds.has(p.id)).map(p=>{evIds.add(p.id);return{s:p.date,e:p.end_date||undefined,t:p.title,c:CATS[p.tag]?p.tag:"sc"}});if(ev.length)YCAL.add(ev)}
 addEventListener("ycal-ready",renderEvents);
 function honorSec(p){const d=D(p.date),sec=el("section","hon");const top=el("div","hon-top");top.innerHTML='<span class="hon-steps" aria-hidden="true">🏅</span>';const mid=el("div");mid.append(el("span","spot-k","تكريم · "+MON[d.getMonth()]+" "+ar(d.getFullYear())),el("h4","",p.title));top.append(mid);top.insertAdjacentHTML("beforeend",'<span class="hon-tro" aria-hidden="true">🏆</span>');
@@ -2668,7 +2669,7 @@ window.YCMS={decorate(id,det){
   if(as.length){let ul=det.querySelector(".ach ul");if(!ul){const sec=el("section","ach");sec.innerHTML='<h4><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>إنجازات البرنامج</h4>';ul=el("ul");sec.append(ul);det.append(sec)}as.slice().reverse().forEach(a=>{const li=achItem(a);if(isAdmin())li.append(delBtn(async()=>{await delPost(a);li.remove()}));ul.prepend(li)})}
   det.querySelectorAll(".ach").forEach(sec=>{if(!sec.querySelector(".ach-i"))sec.remove()})}};
 async function loadPosts(){try{POSTS=await rest("GET","posts?select=*&order=date.desc,id.desc&limit=500")||[];renderNews();renderEvents()}catch(e){}}
-loadHidden();loadPosts();
+loadHidden();renderNews();loadPosts();
 if(sess)rest("POST","rpc/me",{}).then(r=>{me=r;if(me)renderNews()}).catch(()=>{});
 
 /* ----- members area ----- */
