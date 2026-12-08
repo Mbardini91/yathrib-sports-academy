@@ -110,6 +110,7 @@ button{font-family:inherit}
 .lbx img{display:block;max-width:94vw;max-height:86dvh;border-radius:16px;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .lbx p{color:#fff;text-align:center;margin:10px 0 0;font-weight:600}
 .lbx .lbx-x{position:absolute;top:-14px;inset-inline-end:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.news-tabs{margin-bottom:12px}.news-tabs .nt-n{opacity:.6;font-weight:500}
 .pill.violet{background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--violet)}
 .adm-x{position:absolute;top:10px;inset-inline-end:10px;z-index:3;min-width:34px;height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px var(--body);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .adm-x.on{background:var(--track);color:#fff;border-color:var(--track)}
@@ -2604,7 +2605,8 @@ const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const PROG={"yathrib-stars":"برنامج نجمات يثرب","challenge":"برنامج قد التحدي؟!","walk":"برنامج المشي من أجل صحة أفضل","gold-step":"برنامج خطوة من ذهب","bh-morning":"برنامج صباحي بحريني","fun-hour":"برنامج ساعة مرح","talent":"برنامج بموهبتي أرتقي","free":"برنامج أتحرر من قيودي وأنطلق","timeout":"برنامج TIME OUT","academy":"برنامج أكاديمية يثرب الرياضية"};
 const CATS={sc:"المدرسة",wk:"فعاليات المشي",bh:"رياضة بحرينية",ar:"عربية وخليجية",gl:"عالمية",off:"إجازة رسمية"};
-const TAGS={"خبر":["ghost","news"],"فعالية":["teal","run"],"بطولة":["","trophy"],"مسابقة":["violet","question"],"تنبيه":["","megaphone"]};
+const TAGS={"خبر":["ghost","news"],"فعالية":["teal","run"],"بطولة":["","trophy"],"مسابقة":["violet","question"],"تنبيه":["","megaphone"],"أخرى":["ghost","flag"]};
+const NTABS=[["الكل","الكل"],["خبر","الأخبار"],["فعالية","الفعاليات"],["بطولة","البطولات"],["مسابقة","المسابقات"],["تنبيه","التنبيهات"],["أخرى","أخرى"]];let nTab="الكل";
 const KIND={announcement:"إعلان",event:"فعالية تقويم",honor:"تكريم",achievement:"إنجاز"};
 const PLACE={1:["gold","المركز الأول"],2:["silver","المركز الثاني"],3:["bronze","المركز الثالث"],4:["silver4","المركز الرابع"]};
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -2644,8 +2646,13 @@ function newsItem(p){const d=D(p.date),a=el("article","news"),dt=el("div","date"
   const box=el("div"),pill=el("span","pill "+tg[0]);pill.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-${tg[1]}"/></svg>`;pill.append(document.createTextNode(p.tag||"خبر"));box.append(pill,el("h3","",p.title));if(p.body)box.append(el("p","",p.body));
   if(p.image_url){const lk=el("button","news-ph");lk.type="button";lk.setAttribute("aria-label","تكبير الصورة");const im=el("img","news-img");im.src=p.image_url;im.alt=p.title;im.loading="lazy";im.decoding="async";lk.append(im);lk.insertAdjacentHTML("beforeend",'<span class="zm" aria-hidden="true"><svg class="i"><use href="#i-search"/></svg></span>');lk.onclick=()=>zoom(p.image_url,p.title);box.append(lk)}
   a.append(dt,box);if(isAdmin())a.append(delBtn(()=>delPost(p)));return a}
-function renderNews(){const nl=document.querySelector("#v-home .newslist");if(!nl)return;const list=POSTS.filter(p=>p.kind==="announcement").sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
-  if(!list.length){if(nl.querySelector("article.news"))nl.innerHTML='<p class="news" style="grid-template-columns:1fr;color:var(--muted);text-align:center">لا توجد إعلانات حالياً.</p>';return}nl.replaceChildren(...list.slice(0,8).map(newsItem))}
+function renderNews(){const nl=document.querySelector("#v-home .newslist");if(!nl)return;const all=POSTS.filter(p=>p.kind==="announcement").sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  const tg=p=>TAGS[p.tag]?p.tag:"خبر";let tb=document.getElementById("newsTabs");
+  if(!all.length){if(tb)tb.remove();if(nl.querySelector("article.news"))nl.innerHTML='<p class="news" style="grid-template-columns:1fr;color:var(--muted);text-align:center">لا توجد إعلانات حالياً.</p>';return}
+  if(!tb){tb=el("div","lb-tabs news-tabs");tb.id="newsTabs";tb.setAttribute("role","tablist");tb.setAttribute("aria-label","أقسام الإعلانات");nl.before(tb)}
+  const n=k=>k==="الكل"?all.length:all.filter(p=>tg(p)===k).length;if(nTab!=="الكل"&&!n(nTab))nTab="الكل";
+  tb.replaceChildren(...NTABS.filter(([k])=>k==="الكل"||n(k)).map(([k,l])=>{const b=el("button");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",k===nTab);b.append(el("span","",l),el("small","nt-n"," "+ar(n(k))));b.onclick=()=>{nTab=k;renderNews()};return b}));
+  const list=nTab==="الكل"?all.slice(0,8):all.filter(p=>tg(p)===nTab);nl.replaceChildren(...list.map(newsItem))}
 const evIds=new Set();function renderEvents(){if(!window.YCAL)return;const ev=POSTS.filter(p=>p.kind==="event"&&!evIds.has(p.id)).map(p=>{evIds.add(p.id);return{s:p.date,e:p.end_date||undefined,t:p.title,c:CATS[p.tag]?p.tag:"sc"}});if(ev.length)YCAL.add(ev)}
 addEventListener("ycal-ready",renderEvents);
 function honorSec(p){const d=D(p.date),sec=el("section","hon");const top=el("div","hon-top");top.innerHTML='<span class="hon-steps" aria-hidden="true">🏅</span>';const mid=el("div");mid.append(el("span","spot-k","تكريم · "+MON[d.getMonth()]+" "+ar(d.getFullYear())),el("h4","",p.title));top.append(mid);top.insertAdjacentHTML("beforeend",'<span class="hon-tro" aria-hidden="true">🏆</span>');
@@ -2687,7 +2694,7 @@ function opts(o,sel){return Object.entries(o).map(([k,v])=>`<option value="${k}"
 function drawTab(body){body.replaceChildren();const f=el("form","mb-form"),m=el("p","mb-msg");
   if(tab==="members")return drawMembers(body);
   const progSel=`<label>البرنامج<select name="program" required>${opts(PROG,tab==="achievement"?"talent":"gold-step")}</select></label>`;
-  if(tab==="announcement")f.innerHTML=`<label>العنوان<input name="title" required maxlength="140"></label><label>النص (اختياري)<textarea name="body" maxlength="600"></textarea></label><div class="mb-2"><label>التاريخ<input name="date" type="date" required value="${todayStr()}"></label><label>النوع<select name="tag">${opts({"خبر":"خبر","فعالية":"فعالية","بطولة":"بطولة","مسابقة":"مسابقة","تنبيه":"تنبيه"})}</select></label></div><label>صورة (اختياري)<input name="img" type="file" accept="image/*"></label><img class="mb-prev" alt="" hidden>`;
+  if(tab==="announcement")f.innerHTML=`<label>العنوان<input name="title" required maxlength="140"></label><label>النص (اختياري)<textarea name="body" maxlength="600"></textarea></label><div class="mb-2"><label>التاريخ<input name="date" type="date" required value="${todayStr()}"></label><label>النوع<select name="tag">${opts({"خبر":"خبر","فعالية":"فعالية","بطولة":"بطولة","مسابقة":"مسابقة","تنبيه":"تنبيه","أخرى":"أخرى"})}</select></label></div><label>صورة (اختياري)<input name="img" type="file" accept="image/*"></label><img class="mb-prev" alt="" hidden>`;
   if(tab==="event")f.innerHTML=`<label>اسم الفعالية<input name="title" required maxlength="140"></label><div class="mb-2"><label>من تاريخ<input name="date" type="date" required value="${todayStr()}"></label><label>إلى تاريخ (اختياري)<input name="end_date" type="date"></label></div><label>التصنيف في التقويم<select name="tag">${opts(CATS,"sc")}</select></label>`;
   if(tab==="honor"){f.innerHTML=`${progSel}<label>عنوان التكريم<input name="title" required maxlength="140" placeholder="مثلاً: أكثر المشاركين تحقيقاً لأكبر عدد من الخطوات"></label><label>الشهر<input name="month" type="month" required value="${todayStr().slice(0,7)}"></label><div><b style="font-size:14px">المكرَّمون</b><p class="race-note" style="margin:4px 0 8px">الاسم والفئة (مثلاً: الهيئة التعليمية، أول إعدادي)</p><div class="mb-ppl" id="ppl"></div><button type="button" class="btn ghost" id="addP" style="margin-top:8px">+ إضافة اسم</button></div><p class="mb-note">قبل نشر اسم طالبة، تأكدي من موافقة ولي أمرها.</p>`;
     const ppl=f.querySelector("#ppl"),row=()=>{const d=el("div");d.innerHTML='<input placeholder="الاسم" maxlength="60"><input placeholder="الفئة" maxlength="40"><button type="button" aria-label="حذف">×</button>';d.querySelector("button").onclick=()=>d.remove();ppl.append(d)};row();f.querySelector("#addP").onclick=row}
